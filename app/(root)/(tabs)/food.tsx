@@ -1,12 +1,14 @@
+import { Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { View } from "react-native-web";
 
-export default function signIn(){
-    return(
+const Food = () => {
+    return (
         <SafeAreaView>
             <View>
-                <Text>Hello</Text>
+                <Text>Food</Text>
             </View>
         </SafeAreaView>
     );
 }
+
+export default Food
