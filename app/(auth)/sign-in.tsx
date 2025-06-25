@@ -1,13 +1,33 @@
 import icons from '@/constants/icons';
 import images from '@/constants/images';
 import { router } from 'expo-router';
-import { Image, SafeAreaView, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
-
+import { useRef, useState } from 'react';
+import { Alert, Image, SafeAreaView, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import Loading from '../../components/loading';
 
 const SignIn = () => {
+
+    const [isLoading, setLoading] = useState(false);
+
+    const emailRef = useRef("");
+    const passwordRef = useRef("");
+
     const takeToSignUp = () => {
         router.push("/(auth)/sign-up");
     }
+
+    const handleLogin = () => {
+        setLoading(true);
+
+        if(!emailRef.current || !passwordRef.current){
+            Alert.alert('Hey Buddy!',"Please fill all the fields!");
+            setLoading(false);
+            return;
+        }
+
+        // login process
+    }
+
     return (
         <SafeAreaView className='bg-white  flex-1 w-full'>
             <ScrollView contentContainerClassName='flex1'>
@@ -19,24 +39,45 @@ const SignIn = () => {
                         
                         <View className='flex-row justify-start items-center bg-gray-50 shadow-md shadow-zinc-300 rounded-full p-[10px] gap-[10px] mb-[20px]'>
                             <Image source={icons.person} className='h-[25px] w-[25px]'/>
-                            <TextInput className='flex-1 font-rubik text-[15px] p-[5px] items-center' placeholder='Enter Your Email' ></TextInput>
+                            <TextInput 
+                                className='flex-1 font-rubik text-[15px] p-[5px] items-center' 
+                                placeholder='Enter Your Email' 
+                                onChangeText={value => emailRef.current = value}>
+                            </TextInput>
                         </View>
 
                         <View className='flex-row justify-start items-center bg-gray-50 shadow-md shadow-zinc-300 rounded-full p-[10px] gap-[10px]'>
                             <Image source={icons.dog} className='h-[25px] w-[25px]'/>
-                            <TextInput className='flex-1 font-rubik text-[15px] p-[5px] items-center' placeholder='Enter Your Password' ></TextInput>
+                            <TextInput 
+                                className='flex-1 font-rubik text-[15px] p-[5px] items-center' 
+                                placeholder='Enter Your Password' 
+                                onChangeText={value => passwordRef.current = value}
+                                secureTextEntry>
+                            </TextInput>
                         </View>
 
-                        <TouchableOpacity className='bg-white shadow-md shadow-zinc-300 rounded-full w-full py-4 mt-10'>
-                            <View className='flex flex-row items-center justify-center gap-5'>
-                                <Image
-                                    source={icons.star}
-                                    className='w-5 h-5'
-                                    resizeMode='contain'
-                                />
-                                <Text className='text-lg font-rubik-medium text-black-300'>Login To Kankane</Text>
-                            </View>
-                        </TouchableOpacity>
+                        <View>
+                            {
+                                isLoading? (
+                                    <View>
+                                        <Loading size={5} />
+                                    </View>
+                                ) : (
+                                    <TouchableOpacity className='bg-white shadow-md shadow-zinc-300 rounded-full w-full py-4 mt-10' onPress={handleLogin}>
+                                    <View className='flex flex-row items-center justify-center gap-5'>
+                                        <Image
+                                            source={icons.star}
+                                            className='w-5 h-5'
+                                            resizeMode='contain'
+                                        />
+                                        <Text className='text-lg font-rubik-medium text-black-300'>Login To Kankane</Text>
+                                    </View>
+                                    </TouchableOpacity>
+                                )
+                            }
+                        </View>
+
+                        
 
                         <Text className='text-danger text-right mt-[20px] w-full'>Forgot Password?</Text>
 

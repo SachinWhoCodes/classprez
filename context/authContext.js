@@ -9,8 +9,8 @@ export const AuthContextProvider =({children}) => {
     useEffect(() =>{
         setTimeout(() => {
             setAuthenticated(true);
-        }, 3000);
-    },[])
+        }, 0);
+    },[]) 
 
     const login = async (email, password) => {
         try{
