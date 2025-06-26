@@ -1,13 +1,39 @@
 import icons from '@/constants/icons';
 import images from '@/constants/images';
+import { useAuth } from '@/context/authContext';
 import { router } from 'expo-router';
-import { Image, SafeAreaView, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { useRef } from 'react';
+import { Alert, Image, SafeAreaView, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 
-const SignUp = () => {
+
+
+export default function SignUp(){
+
+    const {register} = useAuth();
+
+
+    const emailRef = useRef("");
+    const passwordRef = useRef("");
+    const phoneRef = useRef("");
+    const usernameRef = useRef("");
 
     const takeToSignIn = () => {
-        router.push("/(auth)/sign-in");
+        router.push("/sign-in");
+    }
+
+    const handleSignUp = async () => {
+        if(!emailRef.current || !passwordRef.current || !phoneRef.current || !usernameRef.current){
+            Alert.alert('Hey Buddy, please fill all the details!!');
+            return;
+        }
+
+        let response = await register(usernameRef.current, emailRef.current, phoneRef.current, passwordRef.current);
+
+        console.log("got result: ", response);
+        if(!response.success){
+            Alert.alert('Signup ', response.msg);
+        }
     }
 
     return (
@@ -21,25 +47,40 @@ const SignUp = () => {
                         
                         <View className='flex-row justify-start items-center bg-gray-50 shadow-md shadow-zinc-300 rounded-full p-[10px] gap-[10px] mb-[20px]'>
                             <Image source={icons.person} className='h-[25px] w-[25px]'/>
-                            <TextInput className='flex-1 font-rubik text-[15px] p-[5px] items-center' placeholder='Enter Your Name' ></TextInput>
+                            <TextInput className='flex-1 font-rubik text-[15px] p-[5px] items-center' 
+                            placeholder='Enter Your Name' 
+                            onChangeText={value => usernameRef.current = value}
+                            ></TextInput>
                         </View>
 
                         <View className='flex-row justify-start items-center bg-gray-50 shadow-md shadow-zinc-300 rounded-full p-[10px] gap-[10px] mb-[20px]'>
                             <Image source={icons.person} className='h-[25px] w-[25px]'/>
-                            <TextInput className='flex-1 font-rubik text-[15px] p-[5px] items-center' placeholder='Enter Your Email' ></TextInput>
+                            <TextInput className='flex-1 font-rubik text-[15px] p-[5px] items-center' 
+                            placeholder='Enter Your Phone Number' 
+                            onChangeText={value => phoneRef.current = value}
+                            ></TextInput>
                         </View>
 
                         <View className='flex-row justify-start items-center bg-gray-50 shadow-md shadow-zinc-300 rounded-full p-[10px] gap-[10px] mb-[20px]'>
                             <Image source={icons.person} className='h-[25px] w-[25px]'/>
-                            <TextInput className='flex-1 font-rubik text-[15px] p-[5px] items-center' placeholder='Create a password' ></TextInput>
+                            <TextInput className='flex-1 font-rubik text-[15px] p-[5px] items-center' 
+                            placeholder='Enter Your Email' 
+                            onChangeText={value => emailRef.current = value}
+                            ></TextInput>
                         </View>
 
-                        <View className='flex-row justify-start items-center bg-gray-50 shadow-md shadow-zinc-300 rounded-full p-[10px] gap-[10px]'>
-                            <Image source={icons.dog} className='h-[25px] w-[25px]'/>
-                            <TextInput className='flex-1 font-rubik text-[15px] p-[5px] items-center' placeholder='Confirm password' ></TextInput>
+                        <View className='flex-row justify-start items-center bg-gray-50 shadow-md shadow-zinc-300 rounded-full p-[10px] gap-[10px] mb-[20px]'>
+                            <Image source={icons.person} className='h-[25px] w-[25px]'/>
+                            <TextInput className='flex-1 font-rubik text-[15px] p-[5px] items-center' 
+                            placeholder='Create a password' 
+                            onChangeText={value => passwordRef.current = value}
+                            secureTextEntry
+                            ></TextInput>
                         </View>
 
-                        <TouchableOpacity className='bg-white shadow-md shadow-zinc-300 rounded-full w-full py-4 mt-10'>
+                        
+
+                        <TouchableOpacity className='bg-white shadow-md shadow-zinc-300 rounded-full w-full py-4 mt-10' onPress={handleSignUp}>
                             <View className='flex flex-row items-center justify-center gap-5'>
                                 <Image
                                     source={icons.star}
@@ -73,4 +114,3 @@ const SignUp = () => {
     );
 }
 
-export default SignUp

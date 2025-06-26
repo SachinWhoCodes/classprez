@@ -1,11 +1,7 @@
-// Import the functions you need from the SDKs you need
-import { getAnalytics } from "firebase/analytics";
 import { initializeApp } from "firebase/app";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+import { getAuth } from "firebase/auth";
+import { collection, getFirestore } from "firebase/firestore";
+// Your Firebase config
 const firebaseConfig = {
   apiKey: "AIzaSyASq9aeOF0Bzp3e0GHPka-0ZN8rnx1ippM",
   authDomain: "kankane-hotel.firebaseapp.com",
@@ -18,4 +14,13 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+
+export const auth = getAuth(app);
+
+export const db = getFirestore(app);
+
+// Firestore references (optional, for convenience)
+export const usersRef = collection(db, "users");
+export const bookingsRef = collection(db, "bookings");
+export const roomsRef = collection(db, "rooms");
+export const reviewsRef = collection(db, "reviews");

@@ -5,7 +5,7 @@ import { Image, SafeAreaView, ScrollView, Text, TouchableOpacity, View } from 'r
 
 const Welcome = () => {
     const handleLogin = () => {
-        router.push("/(auth)/sign-in");
+        router.push("/sign-in");
     }
     return (
         <SafeAreaView className='bg-white h-full'>

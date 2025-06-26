@@ -1,22 +1,23 @@
 import icons from '@/constants/icons';
 import images from '@/constants/images';
+import { useAuth } from '@/context/authContext';
 import { router } from 'expo-router';
 import { useRef, useState } from 'react';
 import { Alert, Image, SafeAreaView, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import Loading from '../../components/loading';
 
-const SignIn = () => {
+export default function SignIn(){
 
     const [isLoading, setLoading] = useState(false);
+    const {login} = useAuth();
 
     const emailRef = useRef("");
     const passwordRef = useRef("");
 
     const takeToSignUp = () => {
-        router.push("/(auth)/sign-up");
+        router.push("/sign-up");
     }
 
-    const handleLogin = () => {
+    const handleLogin = async () => {
         setLoading(true);
 
         if(!emailRef.current || !passwordRef.current){
@@ -25,7 +26,12 @@ const SignIn = () => {
             return;
         }
 
-        // login process
+        const response = await login(emailRef.current, passwordRef.current);
+        setLoading(false);
+        console.log(response)
+        if(!response.success){
+            Alert.alert('Sign in', response.msg);
+        }
     }
 
     return (
@@ -44,6 +50,7 @@ const SignIn = () => {
                                 placeholder='Enter Your Email' 
                                 onChangeText={value => emailRef.current = value}>
                             </TextInput>
+                            
                         </View>
 
                         <View className='flex-row justify-start items-center bg-gray-50 shadow-md shadow-zinc-300 rounded-full p-[10px] gap-[10px]'>
@@ -60,7 +67,7 @@ const SignIn = () => {
                             {
                                 isLoading? (
                                     <View>
-                                        <Loading size={5} />
+                                        <Text>Wait a while...</Text>
                                     </View>
                                 ) : (
                                     <TouchableOpacity className='bg-white shadow-md shadow-zinc-300 rounded-full w-full py-4 mt-10' onPress={handleLogin}>
@@ -102,4 +109,3 @@ const SignIn = () => {
     );
 }
 
-export default SignIn

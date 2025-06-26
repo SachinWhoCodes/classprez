@@ -35,7 +35,8 @@
         }
       ],
       [
-        "expo-font",{
+        "expo-font",
+        {
           "fonts": [
             "./assets/fonts/Rubik-Bold.ttf",
             "./assets/fonts/Rubik-ExtraBold.ttf",
@@ -45,7 +46,8 @@
             "./assets/fonts/Rubik-Regular.ttf"
           ]
         }
-      ]
+      ],
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true

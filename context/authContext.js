@@ -1,58 +1,89 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {
+  createUserWithEmailAndPassword,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signOut
+} from "firebase/auth";
+import { doc, setDoc } from "firebase/firestore";
 import { createContext, useContext, useEffect, useState } from "react";
+import { auth, db } from "../firebaseConfig";
 
+// Create context
 export const AuthContext = createContext();
 
-export const AuthContextProvider =({children}) => {
-    const [ user, setUser ] = useState(null);
-    const [ isAuthenticated, setAuthenticated ] = useState(undefined);
+// Provider component
+export const AuthContextProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
+  const [isAuthenticated, setAuthenticated] = useState(undefined);
 
-    useEffect(() =>{
-        setTimeout(() => {
-            setAuthenticated(true);
-        }, 0);
-    },[]) 
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, (user) => {
+      if (user) {
+        setAuthenticated(true);
+        setUser(user);
+      } else {
+        setAuthenticated(false);
+        setUser(null);
+      }
+    });
+    return unsub;
+  }, []);
 
-    const login = async (email, password) => {
-        try{
-
-        } catch (e){
-
-        }
+  // Login function
+  const login = async (email, password) => {
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      return { success: true };
+    } catch (e) {
+      return { success: false, msg: e.message };
     }
+  };
 
-    const logout = async () => {
-        try{
-
-        } catch (e){
-
-        }
+  // Logout function
+  const logout = async () => {
+    try {
+      await signOut(auth);
+      return { success: true };
+    } catch (e) {
+      return { success: false, msg: e.message };
     }
+  };
 
+  // Register function
+  const register = async (username, email, phone, password) => {
+    try {
+      const response = await createUserWithEmailAndPassword(auth, email, password);
 
-    const register = async (email, password, userName) => {
-        try{
+      const userData = {
+        username,
+        email,
+        phone,
+        userId: response.user.uid,
+      };
 
-        } catch (e){
+      await setDoc(doc(db, "users", response.user.uid), userData);
+      // Store user data in AsyncStorage
+      await AsyncStorage.setItem('userData', JSON.stringify(userData));
 
-        }
+      return { success: true, data: response.user };
+    } catch (e) {
+      return { success: false, msg: e.message };
     }
+  };
 
+  return (
+    <AuthContext.Provider value={{ user, isAuthenticated, login, register, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
+};
 
-    return(
-        <AuthContext.Provider value={{user, isAuthenticated, login, register, logout}}>
-            {children}
-        </AuthContext.Provider>
-    );
-}
-
-
-
-export const useAuth = () =>{
-    const value = useContext(AuthContext);
-
-    if(!value){
-        throw new Error('useAuth must be wrapped inside AuthContextProvider');
-    }
-
-    return value;
-}
+// Custom hook
+export const useAuth = () => {
+  const value = useContext(AuthContext);
+  if (!value) {
+    throw new Error("useAuth must be used within an AuthContextProvider");
+  }
+  return value;
+};
