@@ -1,11 +1,11 @@
-import { Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, Text, View } from "react-native";
 
 const YourOrders = () => {
     return (
         <SafeAreaView>
             <View>
-                <Text>YourOrders</Text>
+                <Text>Your Orders</Text>
+                
             </View>
         </SafeAreaView>
     );

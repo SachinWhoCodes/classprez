@@ -5,7 +5,7 @@ import {
   signInWithEmailAndPassword,
   signOut
 } from "firebase/auth";
-import { doc, setDoc } from "firebase/firestore";
+import { doc, getDoc, setDoc } from "firebase/firestore";
 import { createContext, useContext, useEffect, useState } from "react";
 import { auth, db } from "../firebaseConfig";
 
@@ -33,7 +33,15 @@ export const AuthContextProvider = ({ children }) => {
   // Login function
   const login = async (email, password) => {
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      const response = await signInWithEmailAndPassword(auth, email, password);
+
+      const userDataFromLogin = await getDoc(doc(db, "users", response.user.uid));
+
+      if (userDataFromLogin.exists()) {
+        const userData = userDataFromLogin.data();
+        await AsyncStorage.setItem('userData', JSON.stringify(userData));
+      }
+
       return { success: true };
     } catch (e) {
       return { success: false, msg: e.message };
@@ -44,6 +52,9 @@ export const AuthContextProvider = ({ children }) => {
   const logout = async () => {
     try {
       await signOut(auth);
+
+      await AsyncStorage.removeItem('userData');
+
       return { success: true };
     } catch (e) {
       return { success: false, msg: e.message };
