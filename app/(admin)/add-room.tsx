@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { Alert, Button, StyleSheet, TextInput, View } from 'react-native';
 import { db } from '../../firebaseConfig';
 
-const AddRoomScreen = ({ navigation }) => {
+export default function AddRoomScreen({ navigation }){
   const [name, setName] = useState('');
   const [price, setPrice] = useState('');
   const [description, setDescription] = useState('');
@@ -97,4 +97,3 @@ const styles = StyleSheet.create({
   },
 });
 
-export default AddRoomScreen;
