@@ -1,13 +1,112 @@
-import { SafeAreaView, Text, View } from "react-native";
+import icons from "@/constants/icons";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useEffect, useState } from "react";
+import { Image, SafeAreaView, ScrollView, Text, TouchableOpacity, View } from "react-native";
 
 
 const Account = () => {
 
+    const [user, setUser] = useState({
+        name: "Guest",
+        email: "your@mail.com",
+        phone: "0000000000",
+        userId: "abc_userId"
+    })
+
+    useEffect(() => {
+        const fetchUserFromLocalStorage = async () => {
+            try{
+                const userDataFromLocalStorage = await AsyncStorage.getItem("userData");
+                if(userDataFromLocalStorage){
+                    const userData = JSON.parse(userDataFromLocalStorage);
+                    setUser({
+                        name: userData.username || "Guest",
+                        email: userData.email || "your@mail.com",
+                        phone: userData.phone || "0000000000",
+                        userId: userData.userId || "abc_userId"
+                    })
+                }
+            } catch(e){
+                console.log("Error fetching user data from local storage", e);  
+            }
+        }
+        fetchUserFromLocalStorage();
+    },[])
+
     return (
-        <SafeAreaView>
-            <View>
-                <Text>account</Text>
+        <SafeAreaView className="h-full">
+            <ScrollView contentContainerStyle={{ justifyContent: 'flex-start', alignItems: 'center'}} className="w-full h-full">
+
+            <View className="w-full flex flex-col justify-start items-start">
+                <View className="w-full p-3 min-h-4 bg-white">
+                    <View className="w-full flex-row justify-center mt-4 mb-5">
+                        <Text className="text-black font-rubik-medium text-[16px]">Your Account</Text>
+                    </View>
+                    <View className="w-full rounded-t-3xl bg-orange-400 p-4 flex-col justify-start items-start">
+                        <View className="w-full flex-col justify-start items-start mb-10">
+                            <Text className="text-[16px] font-rubik-medium text-white">{user.phone}</Text>
+                            <Text className="font-rubik-light text-[14px] text-white">{user.email}</Text>
+                        </View>
+                        <View className="w-full flex-row justify-between items-center">
+                            {/* <Text className="font-rubik-light text-[14px] text-white">{user.userId}</Text> */}
+                        </View>
+                    </View>
+                    <View className="w-full min-h-20 bg-orange-400 rounded-b-full flex-col justify-center items-center">
+                        <Text className="text-[20px] font-rubik-medium text-white">{user.name}</Text>
+                    </View>
+                </View>
+                <View className="w-full min-h-20 bg-white rounded-b-full flex-col justify-center items-center">
+                    <Text className="text-[14px] font-rubik-light text-gray-400">Version 1.1.2</Text>
+                </View>
+
+                {/* buttons */}
+
+                <View className="w-full p-4 mt-5 flex-col justify-start items-start gap-4">
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black w-full">
+                        <View className="w-full flex-row justify-between items-center">
+                            <Text className="font-rubik-medium text-[16px]">Saved Addresses</Text>
+                            <Image source={icons.location}  className="w-8 h-8"/>
+                        </View>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full">
+                        <View className="w-full flex-row justify-between items-center">
+                            <Text className="font-rubik-medium text-[16px]">Chat With Us</Text>
+                            <Image source={icons.chat} className="w-8 h-8"/>
+                        </View>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full">
+                        <View className="w-full flex-row justify-between items-center">
+                            <Text className="font-rubik-medium text-[16px]">Payment History</Text>
+                            <Image source={icons.wallet} className="w-8 h-8"/>
+                        </View>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full">
+                        <View className="w-full flex-row justify-between items-center">
+                            <Text className="font-rubik-medium text-[16px]">Privacy Policy</Text>
+                            <Image source={icons.shield} className="w-8 h-8"/>
+                        </View>
+                    </TouchableOpacity>
+
+
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full">
+                        <View className="w-full flex-row justify-between items-center">
+                            <Text className="font-rubik-medium text-[16px]">Terms & Conditions</Text>
+                            <Image source={icons.info} className="w-8 h-8"/>
+                        </View>
+                    </TouchableOpacity>
+                </View>
+
+                <View className="w-full p-4 flex-col justify-start items-center mt-7 mb-40">
+                    <TouchableOpacity>
+                        <Text className="text-lg font-rubik-medium text-gray-400">Logout</Text>
+                    </TouchableOpacity>
+                    <Text className="text-[9px] font-rubik-light text-gray-400 mt-1">{user.userId}</Text>
+                </View>
             </View>
+            </ScrollView>
         </SafeAreaView>
     );
 }

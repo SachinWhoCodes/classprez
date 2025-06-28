@@ -1,8 +1,7 @@
 import { Redirect } from 'expo-router';
 
 const Index = () => {
-    const handleLogin = () => {}
-    return <Redirect href="/(auth)/welcome" />;
+    return <Redirect href="/(admin)/add-room" />;
 }
 
 export default Index
