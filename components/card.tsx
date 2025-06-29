@@ -4,17 +4,16 @@ import { Image, Text, TouchableOpacity, View } from "react-native";
 
 interface Props {
   item: {
+    ac: string;
+    availablity: boolean;
+    description: string;
+    discount: number;
+    featured: boolean;
+    finalPrice: number;
     id: string;
+    imageUrl: string;
     name: string;
-    image: string;
-    address: string;
     price: number;
-    rating: number;
-    description?: string;
-    availability?: boolean;
-    imageUrl?: string;
-    createdAt?: string;
-    updatedAt?: string;
   };
   onPress?: () => void;
 }
@@ -52,7 +51,7 @@ export const FeaturedCard = ({ item, onPress }: Props) => {
 
         <View className="flex flex-row items-center justify-between w-full">
           <Text className="text-md font-rubik-extrabold text-white">
-            Rs {item.price}
+            Rs {item.finalPrice}
           </Text>
           <Image source={icons.heart} className="size-5" />
         </View>
@@ -86,7 +85,7 @@ export const Card = ({ item, onPress }: Props) => {
 
         <View className="flex flex-row items-center justify-between mt-2">
           <Text className="text-base font-rubik-bold text-primary-300">
-            Rs {item.price}
+            Rs {item.finalPrice}
           </Text>
           <Image
             source={icons.heart}

@@ -51,7 +51,7 @@ const TabsLayout = () => {
           title: "Food",
           headerShown: false,
           tabBarIcon: ({ focused }) => (
-            <TabIcon focused={focused} icon={icons.google} title="Food" />
+            <TabIcon focused={focused} icon={icons.cutlery} title="Food" />
           ),
         }}
       />
@@ -61,7 +61,7 @@ const TabsLayout = () => {
           title: "Rooms",
           headerShown: false,
           tabBarIcon: ({ focused }) => (
-            <TabIcon focused={focused} icon={icons.dog} title="Rooms" />
+            <TabIcon focused={focused} icon={icons.bed} title="Rooms" />
           ),
         }}
       />
@@ -71,7 +71,7 @@ const TabsLayout = () => {
           title: "Your Orders",
           headerShown: false,
           tabBarIcon: ({ focused }) => (
-            <TabIcon focused={focused} icon={icons.chat} title="Your Orders" />
+            <TabIcon focused={focused} icon={icons.filter} title="Your Orders" />
           ),
         }}
       />
@@ -83,7 +83,7 @@ const TabsLayout = () => {
           title: "Account",
           headerShown: false,
           tabBarIcon: ({ focused }) => (
-            <TabIcon focused={focused} icon={icons.bell} title="Account" />
+            <TabIcon focused={focused} icon={icons.person} title="Account" />
           ),
         }}
       />
