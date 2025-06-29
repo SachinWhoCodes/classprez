@@ -1,10 +1,15 @@
-import { createContext, useContext, useEffect } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { createContext, useContext, useEffect, useState } from 'react';
 
 
 const CartContext = createContext();
 
 export const CartProvider = ({children}) => {
     const [cart, setCart] = useState([]);
+
+    useEffect(() => {
+        AsyncStorage.setItem('cart', JSON.stringify(cart));
+    }, [cart]);
 
     useEffect(() => {
         const loadCart = async () => {
@@ -35,14 +40,15 @@ export const CartProvider = ({children}) => {
             }
 
             return [...prevCart, {...item, quantity: 1}];
+
         });
 
-        await AsyncStorage.setItem('cart', JSON.stringify(cart));
+        // await AsyncStorage.setItem('cart', JSON.stringify(cart));
     }
 
     const removeFromCart = async (itemId) => {
         await setCart((prevCart) => prevCart.filter(item => item.id !== itemId));
-        await AsyncStorage.setItem('cart', JSON.stringify(cart));
+        // await AsyncStorage.setItem('cart', JSON.stringify(cart));
     }
 
     const updateQuantity = async (itemId, quantity) => {
@@ -53,11 +59,11 @@ export const CartProvider = ({children}) => {
                 const updatedCart = prevCart.map((item) =>
                     item.id === itemId ? { ...item, quantity } : item
                 );
-                AsyncStorage.setItem('cart', JSON.stringify(updatedCart));
+                // AsyncStorage.setItem('cart', JSON.stringify(updatedCart));
                 return updatedCart;
             });
         }
-        AsyncStorage.setItem('cart', JSON.stringify(cart));
+        // AsyncStorage.setItem('cart', JSON.stringify(cart));
     }
 
     const getTotalPrice = () => {
@@ -69,6 +75,8 @@ export const CartProvider = ({children}) => {
         removeFromCart,
         updateQuantity,
         getTotalPrice,
+        cart,
+        setCart
     }}>
         {children}
     </CartContext.Provider>

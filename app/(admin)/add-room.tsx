@@ -8,6 +8,8 @@ export default function AddRoomScreen({ navigation }){
   const [price, setPrice] = useState('');
   const [description, setDescription] = useState('');
   const [imageUrl, setImageUrl] = useState('');
+  const [discount, setDiscount] = useState('');
+  const [finalPrice, setfinalPrice] = useState('');
   const [roomId, setRoomId] = useState(Date.now().toString());
 
   const handleAddRoom = async () => {
@@ -29,8 +31,12 @@ export default function AddRoomScreen({ navigation }){
       id: roomId,
       name,
       price: parseFloat(price),
+      discount: parseFloat(discount),
+      finalPrice: parseFloat(finalPrice),
       description,
       availability: true,
+      ac: true,
+      featured: true,
       imageUrl: imageUrl || 'https://hinduintellectual.com/images/placeholder.jpg', // Fallback image
     };
 
@@ -42,6 +48,8 @@ export default function AddRoomScreen({ navigation }){
       setPrice('');
       setDescription('');
       setImageUrl('');
+      setfinalPrice('');
+      setDiscount('')
       setRoomId(Date.now().toString());
     //   navigation.goBack(); // Navigate back to HotelRoomList
     } catch (error) {
@@ -65,12 +73,32 @@ export default function AddRoomScreen({ navigation }){
         onChangeText={setPrice}
         keyboardType="numeric"
       />
+
+      <TextInput
+        style={styles.input}
+        placeholder="Discount"
+        value={price}
+        onChangeText={setDiscount}
+        keyboardType="numeric"
+      />
+
+
+      <TextInput
+        style={styles.input}
+        placeholder="FInal Price"
+        value={price}
+        onChangeText={setfinalPrice}
+        keyboardType="numeric"
+      />
+
+
       <TextInput
         style={styles.input}
         placeholder="Description"
         value={description}
         onChangeText={setDescription}
       />
+
       <TextInput
         style={styles.input}
         placeholder="Image URL (e.g., https://hinduintellectual.com/images/gile.png)"

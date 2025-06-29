@@ -13,8 +13,8 @@ const Food = () => {
 
   const params = useLocalSearchParams<{ query?: string; filter?: string }>();
 
-  const handleCardPress = (roomId) => {
-    router.push(`/roomview/${roomId}`);
+  const handleCardPress = (foodId) => {
+    router.push(`/foodview/${foodId}`);
   }
 
   useEffect(() => {
@@ -49,16 +49,16 @@ const Food = () => {
         fetchUserFromLocalStorage();
     },[])
 
-  const [rooms, setRooms] = useState([]);
+  const [foods, setFoods] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onSnapshot(collection(db, "hotelRooms"), (snapshot) => {
+    const unsubscribe = onSnapshot(collection(db, "foodMenu"), (snapshot) => {
       const data = snapshot.docs.map(doc => ({
         id: doc.id,
         ...doc.data()
       }));
-      setRooms(data);
+      setFoods(data);
       setLoading(false);
     });
 
@@ -85,7 +85,7 @@ const Food = () => {
     return (
       <View className="flex-1 justify-center items-center bg-white">
         <ActivityIndicator size="large" color="#0000ff" />
-        <Text className="mt-2 text-gray-700">Loading rooms...</Text>
+        <Text className="mt-2 text-gray-700">Loading foods...</Text>
       </View>
     );
   }
@@ -132,7 +132,7 @@ const Food = () => {
 
 
             <FlatList
-              data={rooms}
+              data={foods}
               renderItem={({ item }) => (
                 <FeaturedCard
                   item={item}
@@ -162,7 +162,7 @@ const Food = () => {
             </View>
 
             <FlatList
-              data={rooms}
+              data={foods}
               renderItem={({ item }) => (
                 <Card
                   item={item}
@@ -183,7 +183,7 @@ const Food = () => {
     </SafeAreaView>
     
     // <FlatList
-    //   data={rooms}
+    //   data={foods}
     //   keyExtractor={(item) => item.id}
     //   renderItem={renderItem}
     //   contentContainerStyle={{ padding: 16 }}

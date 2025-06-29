@@ -1,0 +1,123 @@
+import { doc, setDoc } from 'firebase/firestore';
+import React, { useState } from 'react';
+import { Alert, Button, StyleSheet, TextInput, View } from 'react-native';
+import { db } from '../../firebaseConfig';
+
+export default function AddFoodScreen({ navigation }){
+  const [name, setName] = useState('');
+  const [price, setPrice] = useState('');
+  const [description, setDescription] = useState('');
+  const [imageUrl, setImageUrl] = useState('');
+  const [discount, setDiscount] = useState('');
+  const [finalPrice, setfinalPrice] = useState('');
+  const [foodId, setfoodId] = useState(Date.now().toString());
+
+  const handleAddfood = async () => {
+    // Basic validation
+    if (!name || !price || !description) {
+      Alert.alert('Error', 'Please fill in all required fields');
+      return;
+    }
+    if (isNaN(parseFloat(price))) {
+      Alert.alert('Error', 'Price must be a valid number');
+      return;
+    }
+    if (imageUrl && !imageUrl.startsWith('https://')) {
+      Alert.alert('Error', 'Image URL must start with https://');
+      return;
+    }
+
+    const foodData = {
+      id: foodId,
+      name,
+      price: parseFloat(price),
+      discount: parseFloat(discount),
+      finalPrice: parseFloat(finalPrice),
+      description,
+      availability: true,
+      ac: true,
+      featured: true,
+      imageUrl: imageUrl || 'https://hinduintellectual.com/images/placeholder.jpg', // Fallback image
+    };
+
+    try {
+      await setDoc(doc(db, "foodMenu", foodData.id), foodData);
+      Alert.alert('Success', 'food added successfully!');
+      // Reset form
+      setName('');
+      setPrice('');
+      setDescription('');
+      setImageUrl('');
+      setDiscount('');
+      setfinalPrice('');
+      setfoodId(Date.now().toString());
+    //   navigation.goBack(); // Navigate back to FoodList
+    } catch (error) {
+      console.error('Error adding food:', error);
+      Alert.alert('Error', 'Failed to add food. Please try again.');
+    }
+  };
+
+  return (
+    <View style={styles.container}>
+      <TextInput
+        style={styles.input}
+        placeholder="food Name"
+        value={name}
+        onChangeText={setName}
+      />
+      <TextInput
+        style={styles.input}
+        placeholder="Price "
+        value={price}
+        onChangeText={setPrice}
+        keyboardType="numeric"
+      />
+      <TextInput
+        style={styles.input}
+        placeholder="Discount"
+        value={discount}
+        onChangeText={setDiscount}
+        keyboardType="numeric"
+        />
+
+
+        <TextInput
+            style={styles.input}
+            placeholder="FInal Price"
+            value={finalPrice}
+            onChangeText={setfinalPrice}
+            keyboardType="numeric"
+        />
+      <TextInput
+        style={styles.input}
+        placeholder="Description"
+        value={description}
+        onChangeText={setDescription}
+      />
+      <TextInput
+        style={styles.input}
+        placeholder="Image URL (e.g., https://hinduintellectual.com/images/gile.png)"
+        value={imageUrl}
+        onChangeText={setImageUrl}
+      />
+      <Button title="Add food" onPress={handleAddfood} />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    backgroundColor: '#fff',
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: '#ddd',
+    padding: 10,
+    marginVertical: 10,
+    borderRadius: 5,
+  },
+});
+
