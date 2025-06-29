@@ -1,40 +1,32 @@
 import icons from "@/constants/icons";
 import { useCart } from "@/context/cartContext";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import React, { useEffect, useState } from "react";
-import { FlatList, Image, SafeAreaView, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, FlatList, Image, SafeAreaView, ScrollView, Text, TouchableOpacity, View } from "react-native";
 
 
 export default function CartScreen() {
-    const { cart, updateQuantity, getTotalPrice, setCart } = useCart();
+    const { cart, updateQuantity, getTotalPrice, setCart, cartLoaded } = useCart();
     const [totalPrice, setTotalPrice] = useState(0);
 
     useEffect(() => {
         setTotalPrice(getTotalPrice());
     }, [cart])
 
-    useEffect(() => {
-            const loadCart = async () => {
-                try {
-                    const storedCart = await AsyncStorage.getItem('cart');
-                    if (storedCart) {
-                        console.log(JSON.parse(storedCart));
-
-                    } else {
-                        console.log("empty cart");
-                    }
-                } catch (error) {
-                    console.error("Failed to load cart from storage", error);
-                }
-            };
-    
-            loadCart();
-        }, []);
 
     useEffect(() => {
         setTotalPrice(getTotalPrice());
     }, [])
+
+    console.log(cart);
+    console.log(cartLoaded);
+
+    if(!cartLoaded){
+        return <SafeAreaView>
+            <ActivityIndicator></ActivityIndicator>
+        </SafeAreaView>
+    }
+    
 
     return (
         <SafeAreaView>
@@ -46,6 +38,7 @@ export default function CartScreen() {
                     <Text className="text-lg font-rubik-bold text-black">Cart</Text>
                 </View>
 
+
                 
             </ScrollView>
 
@@ -54,7 +47,7 @@ export default function CartScreen() {
                         data={cart}
                         renderItem={({ item }) => (
                             <View className="w-full flex-row justify-between items-start p-3">
-                                <Image source={{ uri: item.image }} className="h-16 w-16" resizeMode="contain"></Image>
+                                <Image source={{ uri: item.imageUrl }} className="h-16 w-16" resizeMode="contain"></Image>
                                 <View className="flex-1 flex-col justify-start items-start ml-3 gap-2">
                                     <Text className="text-lg font-rubik-medium text-black">{item.name}</Text>
                                     <Text className="text-md font-rubik-medium text-black">${item.price}</Text>

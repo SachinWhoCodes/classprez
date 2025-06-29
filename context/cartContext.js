@@ -6,10 +6,9 @@ const CartContext = createContext();
 
 export const CartProvider = ({children}) => {
     const [cart, setCart] = useState([]);
+    const [cartLoaded, setCartLoaded] = useState(false);
 
-    useEffect(() => {
-        AsyncStorage.setItem('cart', JSON.stringify(cart));
-    }, [cart]);
+    
 
     useEffect(() => {
         const loadCart = async () => {
@@ -17,69 +16,74 @@ export const CartProvider = ({children}) => {
                 const storedCart = await AsyncStorage.getItem('cart');
                 if (storedCart) {
                     setCart(JSON.parse(storedCart));
-                } else {
-                    console.log("empty cart");
                 }
             } catch (error) {
                 console.error("Failed to load cart from storage", error);
+            } finally {
+                setCartLoaded(true); 
             }
         };
-
         loadCart();
     }, []);
 
-    const addToCart = async (item) => {
+
+    useEffect(() => {
+        if (cartLoaded) {
+            AsyncStorage.setItem('cart', JSON.stringify(cart));
+        }
+    }, [cart, cartLoaded]);
+
+    const addToCart = (item) => {
+        if (!cartLoaded) return;
         setCart((prevCart) => {
             const existingItem = prevCart.find(cartItem => cartItem.id === item.id);
-            if(existingItem){
-                return prevCart.map(cartItem => 
+            if (existingItem) {
+                return prevCart.map(cartItem =>
                     cartItem.id === item.id
-                    ? {...cartItem, quantity: cartItem.quantity + 1}
-                    : cartItem
+                        ? { ...cartItem, quantity: cartItem.quantity + 1 }
+                        : cartItem
                 );
             }
-
-            return [...prevCart, {...item, quantity: 1}];
-
+            return [...prevCart, { ...item, quantity: 1 }];
         });
+    };
 
-        // await AsyncStorage.setItem('cart', JSON.stringify(cart));
-    }
+    const removeFromCart = (itemId) => {
+        if (!cartLoaded) return;
+        setCart((prevCart) => prevCart.filter(item => item.id !== itemId));
+    };
 
-    const removeFromCart = async (itemId) => {
-        await setCart((prevCart) => prevCart.filter(item => item.id !== itemId));
-        // await AsyncStorage.setItem('cart', JSON.stringify(cart));
-    }
-
-    const updateQuantity = async (itemId, quantity) => {
-        if(quantity <= 0){
-            return removeFromCart(itemId);
+    const updateQuantity = (itemId, quantity) => {
+        if (!cartLoaded) return;
+        if (quantity <= 0) {
+            removeFromCart(itemId);
         } else {
             setCart((prevCart) => {
-                const updatedCart = prevCart.map((item) =>
+                return prevCart.map(item =>
                     item.id === itemId ? { ...item, quantity } : item
                 );
-                // AsyncStorage.setItem('cart', JSON.stringify(updatedCart));
-                return updatedCart;
             });
         }
-        // AsyncStorage.setItem('cart', JSON.stringify(cart));
-    }
+    };
 
     const getTotalPrice = () => {
         return cart.reduce((total, item) => total + item.finalPrice * item.quantity, 0);
-    }
+    };
 
-    return <CartContext.Provider value={{
-        addToCart,
-        removeFromCart,
-        updateQuantity,
-        getTotalPrice,
-        cart,
-        setCart
-    }}>
-        {children}
-    </CartContext.Provider>
+
+    return (
+        <CartContext.Provider value={{
+            addToCart,
+            removeFromCart,
+            updateQuantity,
+            getTotalPrice,
+            cart,
+            setCart,
+            cartLoaded 
+        }}>
+            {children}
+        </CartContext.Provider>
+    );
 }
 
 

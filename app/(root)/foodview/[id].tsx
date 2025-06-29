@@ -13,7 +13,7 @@ import { ActivityIndicator, Alert, Dimensions, Image, Platform, SafeAreaView, Sc
 export default function FoodView() {
   const params = useLocalSearchParams<{ id: string }>();
   const [food, setFood] = useState(null);
-  const { addToCart, cart } = useCart();
+  const { cart, addToCart, cartLoaded } = useCart();
   const [ cartHasThisFood, setCartHasThisFood ] = useState(false);
 
 //   if (!params.id || !food) {
@@ -26,9 +26,11 @@ export default function FoodView() {
 // }, [params.id]);
 
   useEffect(() => {
-    const foodInCart = cart.find(item => item.id === food.id);
-    setCartHasThisFood(!!foodInCart);
-  },[cart]);
+    if (cartLoaded && food) {
+      const foodInCart = cart.find(item => item.id === food.id);
+      setCartHasThisFood(!!foodInCart);
+    }
+  }, [cart, food, cartLoaded]);
 
 
   useEffect(() => {
@@ -60,14 +62,10 @@ export default function FoodView() {
   }
 
   const handleAddToCart = async () => {
-    if (food) {
-      await addToCart(food);
-      console.log("Food added to cart:", cart);
-      Alert.alert("Added to cart", `${food.name} has been added to your cart.`);
-    } else {
-      console.log("No food item to add to cart");
-    }
-  }
+    if (!cartLoaded || !food) return;
+    addToCart(food);
+    Alert.alert("Added to cart", `${food.name} has been added to your cart.`);
+  };
 
   console.log("Food ID:", params.id);
   useEffect(() => {
