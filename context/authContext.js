@@ -14,8 +14,12 @@ export const AuthContext = createContext();
 
 // Provider component
 export const AuthContextProvider = ({ children }) => {
+
+  
+
   const [user, setUser] = useState(null);
   const [isAuthenticated, setAuthenticated] = useState(undefined);
+
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, (user) => {
