@@ -111,10 +111,28 @@ const Food = () => {
                   </Text>
                 </View>
               </View>
-              <Image source={icons.bell} className="size-6" />
+              <TouchableOpacity 
+                className="flex flex-row items-center justify-center"
+                onPress={() => router.push("/cart")}>
+                  <View className="flex-row justify-start items-center gap-2">
+                    <Image source={icons.star} className="size-6" />
+                    <Text className="text-primary-300 text-lg font-rubik-medium">View Cart</Text>
+                  </View>
+              </TouchableOpacity>
+              
           </View>
 
           <Search/>
+
+
+          {/* <View className="w-full flex-row justify-between items-center p-2 mt-6">
+            <Text className="text-gray-500 font-rubik">Your cart is empty!</Text>
+            <TouchableOpacity 
+            className="flex flex-row items-center justify-center"
+            onPress={() => router.push("/cart")}>
+                <Text className="text-primary-300 text-lg font-rubik-medium">View Cart</Text>
+            </TouchableOpacity>
+          </View> */}
 
 
 

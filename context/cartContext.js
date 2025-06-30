@@ -70,6 +70,14 @@ export const CartProvider = ({children}) => {
         return cart.reduce((total, item) => total + item.finalPrice * item.quantity, 0);
     };
 
+    const getTotalNoDiscountPrice = () => {
+        return cart.reduce((total, item) => total + item.price * item.quantity, 0);
+    };
+
+    const getDiscount = () => {
+        return cart.reduce((total, item) => total + item.discount * item.quantity, 0);
+    };
+
 
     return (
         <CartContext.Provider value={{
@@ -79,7 +87,9 @@ export const CartProvider = ({children}) => {
             getTotalPrice,
             cart,
             setCart,
-            cartLoaded 
+            cartLoaded,
+            getTotalNoDiscountPrice,
+            getDiscount
         }}>
             {children}
         </CartContext.Provider>

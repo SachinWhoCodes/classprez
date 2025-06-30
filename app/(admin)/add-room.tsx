@@ -77,7 +77,7 @@ export default function AddRoomScreen({ navigation }){
       <TextInput
         style={styles.input}
         placeholder="Discount"
-        value={price}
+        value={discount}
         onChangeText={setDiscount}
         keyboardType="numeric"
       />
@@ -86,7 +86,7 @@ export default function AddRoomScreen({ navigation }){
       <TextInput
         style={styles.input}
         placeholder="FInal Price"
-        value={price}
+        value={finalPrice}
         onChangeText={setfinalPrice}
         keyboardType="numeric"
       />

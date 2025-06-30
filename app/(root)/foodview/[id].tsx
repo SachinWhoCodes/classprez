@@ -2,7 +2,6 @@ import icons from "@/constants/icons";
 import images from "@/constants/images";
 import { useCart } from "@/context/cartContext";
 import { db } from "@/firebaseConfig";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router, useLocalSearchParams } from "expo-router";
 import { collection, onSnapshot } from "firebase/firestore";
 import { useEffect, useState } from "react";
@@ -33,25 +32,6 @@ export default function FoodView() {
   }, [cart, food, cartLoaded]);
 
 
-  useEffect(() => {
-            const loadCart = async () => {
-                try {
-                    const storedCart = await AsyncStorage.getItem('cart');
-                    if (storedCart) {
-                      console.log('hi');
-                        console.log(JSON.parse(storedCart));
-
-                    } else {
-                        console.log("empty cart");
-                    }
-                } catch (error) {
-                    console.error("Failed to load cart from storage", error);
-                }
-            };
-    
-            loadCart();
-        }, []);
-
   const handleAddedToCart = () => {
     if (food) {
       console.log("Food already in cart:", cart);
@@ -68,6 +48,7 @@ export default function FoodView() {
   };
 
   console.log("Food ID:", params.id);
+
   useEffect(() => {
     const foodId = params.id;
     if (foodId) {
@@ -136,12 +117,12 @@ export default function FoodView() {
           <Text className="text-2xl font-rubik-extrabold">
             {food.name}
           </Text>
-          <Text className="font-rubik text-sm text-emerald-700">{food.availablity ? "Available" : "Not Available"}</Text>
+          <Text className="font-rubik text-sm text-emerald-700 mb-2">{food.availability ? "Available" : "Not Available"}</Text>
 
           <View className="flex flex-row items-center gap-3">
             <View className="flex flex-row items-center px-4 py-2 bg-primary-100 rounded-full">
               <Text className="text-[13px] font-rubik-bold text-primary-300">
-                Charge per night Rs {food.price}
+                Price : Rs {food.price}
               </Text>
             </View>
 
@@ -155,22 +136,22 @@ export default function FoodView() {
 
           <View className="flex flex-row items-center mt-5 flex-wrap">
             <View className="flex flex-row items-center justify-center bg-primary-100 rounded-full size-10">
-              <Image source={icons.bed} className="size-4" />
+              <Image source={icons.heart} className="size-4" />
             </View>
             <Text className="text-black-300 text-sm font-rubik-medium ml-2">
-              1 Bed
+              Tasty
             </Text>
             <View className="flex flex-row items-center justify-center bg-primary-100 rounded-full size-10 ml-7">
-              <Image source={icons.bath} className="size-4" />
+              <Image source={icons.location} className="size-4" />
             </View>
             <Text className="text-black-300 text-sm font-rubik-medium ml-2">
-              Let-Bath Attach
+              Fast Delivery
             </Text>
             <View className="flex flex-row items-center justify-center bg-primary-100 rounded-full size-10 ml-7">
-              <Image source={icons.area} className="size-4" />
+              <Image source={icons.star} className="size-4" />
             </View>
             <Text className="text-black-300 text-sm font-rubik-medium ml-2">
-              AC
+              Healthy
             </Text>
           </View>
 

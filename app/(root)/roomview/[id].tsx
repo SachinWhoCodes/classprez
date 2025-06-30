@@ -10,6 +10,10 @@ export default function RoomView() {
   const params = useLocalSearchParams<{ id: string }>();
   const [room, setRoom] = useState(null);
 
+  const handleBookingPress = () => {
+    router.push(`/roombooking/${room.id}`);
+  }
+
   console.log("Room ID:", params.id);
   useEffect(() => {
     const roomId = params.id;
@@ -79,10 +83,10 @@ export default function RoomView() {
           <Text className="text-2xl font-rubik-extrabold">
             {room.name}
           </Text>
-          <Text className="font-rubik text-sm text-emerald-700">{room.availablity ? "Available" : "Not Available"}</Text>
+          <Text className="font-rubik text-sm text-emerald-700 mb-2">{room.availability ? "Available" : "Not Available"}</Text>
 
           <View className="flex flex-row items-center gap-3">
-            <View className="flex flex-row items-center px-4 py-2 bg-primary-100 rounded-full">
+            <View className="flex flex-row items-center px-4 py-2 bg-orange-100 rounded-full">
               <Text className="text-[13px] font-rubik-bold text-primary-300">
                 Charge per night Rs {room.price}
               </Text>
@@ -162,11 +166,11 @@ export default function RoomView() {
               numberOfLines={1}
               className="text-primary-300 text-start text-2xl font-rubik-bold"
             >
-              {room.finalPrice}
+             Rs {room.finalPrice}
             </Text>
           </View>
 
-          <TouchableOpacity className="flex-1 flex flex-row items-center justify-center bg-primary-300 py-3 rounded-full shadow-md shadow-zinc-400">
+          <TouchableOpacity className="flex-1 flex flex-row items-center justify-center bg-primary-300 py-3 rounded-full shadow-md shadow-zinc-400" onPress={handleBookingPress}>
             <Text className="text-white text-lg text-center font-rubik-bold">
               Book Now
             </Text>

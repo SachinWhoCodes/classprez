@@ -97,7 +97,7 @@ const Rooms = () => {
           <View className="flex flex-row items-center justify-between mt-5 w-full mb-3">
               <View className="flex flex-row items-center">
                 <Image
-                  source={icons.google}
+                  source={icons.shield}
                   className="size-10 rounded-full mr-1"
                 />
 
@@ -131,7 +131,7 @@ const Rooms = () => {
 
 
             <FlatList
-              data={rooms}
+              data={rooms.filter(room => room.featured)}
               renderItem={({ item }) => (
                 <FeaturedCard
                   item={item}
@@ -161,7 +161,7 @@ const Rooms = () => {
             </View>
 
             <FlatList
-              data={rooms}
+              data={rooms.filter(room => !room.featured)}
               renderItem={({ item }) => (
                 <Card
                   item={item}

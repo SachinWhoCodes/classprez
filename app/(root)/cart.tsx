@@ -2,24 +2,32 @@ import icons from "@/constants/icons";
 import { useCart } from "@/context/cartContext";
 import { router } from "expo-router";
 import React, { useEffect, useState } from "react";
-import { ActivityIndicator, FlatList, Image, SafeAreaView, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, FlatList, Image, SafeAreaView, Text, TouchableOpacity, View } from "react-native";
 
 
 export default function CartScreen() {
-    const { cart, updateQuantity, getTotalPrice, setCart, cartLoaded } = useCart();
+    const { cart, updateQuantity, getTotalPrice, setCart, cartLoaded, getTotalNoDiscountPrice, getDiscount } = useCart();
     const [totalPrice, setTotalPrice] = useState(0);
+    const [totalNoDiscountPrice, setTotalNoDiscountPrice] = useState(0);
+    const [discountAmt, setDiscountAmt] = useState(0);
 
     useEffect(() => {
         setTotalPrice(getTotalPrice());
+        setTotalNoDiscountPrice(getTotalNoDiscountPrice());
+        setDiscountAmt(getDiscount());
     }, [cart])
 
 
     useEffect(() => {
         setTotalPrice(getTotalPrice());
+        setTotalNoDiscountPrice(getTotalNoDiscountPrice());
+        setDiscountAmt(getDiscount());
     }, [])
 
-    console.log(cart);
-    console.log(cartLoaded);
+
+
+    // console.log(cart);
+    // console.log(cartLoaded);
 
     if(!cartLoaded){
         return <SafeAreaView>
@@ -29,37 +37,39 @@ export default function CartScreen() {
     
 
     return (
-        <SafeAreaView>
-            <ScrollView contentContainerStyle={{ justifyContent: 'flex-start', alignItems: 'center'}} className="w-full pb-[250px]">
-                <View className="w-full flex flex-row justify-start items-center p-3 gap-2 mt-2 mb-2">
+        <SafeAreaView >
+            <View className="h-full w-full">
+            <View className="w-full bg-white mb-4">
+                <View className="w-full flex flex-row justify-start items-center p-4 gap-3 mt-2  bg-white">
                     <TouchableOpacity onPress={() => router.back()} className="flex flex-row items-center justify-center">
-                        <Image source={icons.backArrow} className="h-4 w-4" resizeMode="contain"></Image>
+                        <Image source={icons.backArrow} className="h-7 w-7 px-4" resizeMode="contain"></Image>
                     </TouchableOpacity>
-                    <Text className="text-lg font-rubik-bold text-black">Cart</Text>
+                    <Text className="text-[18px] font-rubik-bold text-black justify-center">Cart</Text>
                 </View>
-
-
-                
-            </ScrollView>
+            </View>
 
             <View className="w-full flex-col justify-start items-center">
                     <FlatList
                         data={cart}
                         renderItem={({ item }) => (
-                            <View className="w-full flex-row justify-between items-start p-3">
+                            <View className="w-full flex-row justify-between items-start p-3 bg-white mb-4 gap-2">
                                 <Image source={{ uri: item.imageUrl }} className="h-16 w-16" resizeMode="contain"></Image>
                                 <View className="flex-1 flex-col justify-start items-start ml-3 gap-2">
                                     <Text className="text-lg font-rubik-medium text-black">{item.name}</Text>
-                                    <Text className="text-md font-rubik-medium text-black">${item.price}</Text>
-                                    <View>
+                                    <View className="flex-row justify-start items-center gap-4">
+                                        <Text className="text-md font-rubik-medium text-danger line-through">Rs {item.price}</Text>
+                                        <Text className="text-md font-rubik-medium text-black">Rs {item.finalPrice}</Text>
+                                    </View>
+                                    
+                                    <View className="flex-row justify-start items-center gap-4">
                                         <Text>Quantity</Text>
                                         <View className="flex-row justify-start items-center">
-                                            <TouchableOpacity className="px-3 py-1 bg-gray-200 rounded-full " onPress={updateQuantity(item.id, item.quantity - 1)}>
+                                            <TouchableOpacity className="px-3 py-1 bg-gray-200 rounded-full " onPress={() => updateQuantity(item.id, item.quantity - 1)}>
                                                 <Text className="text-black font-rubik-medium">-</Text>
                                             </TouchableOpacity>
                                             <Text className="mx-3 text-black font-rubik-medium">{item.quantity}</Text>
                                             <TouchableOpacity className="px-3 py-1 bg-gray-200 rounded-full"
-                                            onPress={updateQuantity(item.id, item.quantity + 1)}>
+                                            onPress={() => updateQuantity(item.id, item.quantity + 1)}>
                                                 <Text className="text-black font-rubik-medium">+</Text>
                                             </TouchableOpacity>
                                         </View>
@@ -67,13 +77,29 @@ export default function CartScreen() {
                                 </View>
                             </View>
                         )}
+                        scrollEnabled
+                        showsVerticalScrollIndicator={false}
                         keyExtractor={(item) => item.id}
                     />
                 </View>
 
             <View className="absolute bottom-0 w-full p-4 bg-white rounded-t-lg">
+                <View className="flex-col justify-start gap-2 mb-5">
+                    <View className="flex-row justify-between items-center">
+                        <Text className="text-lg font-rubik text-black">Total</Text>
+                        <Text className="text-lg font-rubik text-black">
+                            Rs {totalNoDiscountPrice.toFixed(2)}
+                        </Text>
+                    </View>
+                    <View className="flex-row justify-between items-center">
+                        <Text className="text-lg font-rubik text-green-700">Discount</Text>
+                        <Text className="text-lg font-rubik text-green-700">
+                            Rs {discountAmt.toFixed(2)}
+                        </Text>
+                    </View>
+                </View>
                 <View className="flex-row justify-between items-center">
-                    <Text className="text-lg font-rubik-bold text-black">Total</Text>
+                    <Text className="text-lg font-rubik-bold text-black">Total Payable</Text>
                     <Text className="text-lg font-rubik-bold text-black">
                         Rs {totalPrice.toFixed(2)}
                     </Text>
@@ -83,6 +109,7 @@ export default function CartScreen() {
                     onPress={() => router.push("/checkout")}>
                     <Text className="text-white text-lg font-rubik-bold text-center">Checkout</Text>
                 </TouchableOpacity>
+            </View>
             </View>
         </SafeAreaView>
     );
