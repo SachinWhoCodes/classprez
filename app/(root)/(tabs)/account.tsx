@@ -1,5 +1,6 @@
 import icons from "@/constants/icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Image, SafeAreaView, ScrollView, Text, TouchableOpacity, View } from "react-native";
 
@@ -105,6 +106,18 @@ const Account = () => {
                     </TouchableOpacity>
                     <Text className="text-[9px] font-rubik-light text-gray-400 mt-1">{user.userId}</Text>
                 </View>
+                
+                {user.email === "sachinwhocodes@gmail.com"
+                ? <View className="w-full p-4 flex-col justify-start items-center mt-7 mb-40">
+                    <TouchableOpacity onPress={() => router.push('/(admin)/admin')}>
+                        <Text className="text-lg font-rubik-medium text-gray-400">Admin Panel</Text>
+                    </TouchableOpacity>
+                    <Text className="text-[9px] font-rubik-light text-gray-400 mt-1">Enter</Text>
+                </View>
+                : <View className="w-full p-4 flex-col justify-start items-center mt-7 mb-40">
+                    <Text className="text-[9px] font-rubik-light text-gray-400 mt-1">We Will Miss You, if you logout</Text>
+                </View>}
+                
             </View>
             </ScrollView>
         </SafeAreaView>

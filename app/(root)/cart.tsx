@@ -106,7 +106,7 @@ export default function CartScreen() {
                 </View>
                 <TouchableOpacity 
                     className="mt-4 bg-orange-400 py-3 rounded-full shadow-md shadow-zinc-400"
-                    onPress={() => router.push("/checkout")}>
+                    onPress={() => router.push("/add-location")}>
                     <Text className="text-white text-lg font-rubik-bold text-center">Checkout</Text>
                 </TouchableOpacity>
             </View>

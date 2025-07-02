@@ -1,6 +1,8 @@
+import icons from '@/constants/icons';
+import { router } from 'expo-router';
 import { doc, setDoc } from 'firebase/firestore';
 import React, { useState } from 'react';
-import { Alert, Button, StyleSheet, TextInput, View } from 'react-native';
+import { Alert, Button, Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { db } from '../../firebaseConfig';
 
 export default function AddRoomScreen({ navigation }){
@@ -60,6 +62,16 @@ export default function AddRoomScreen({ navigation }){
 
   return (
     <View style={styles.container}>
+
+      <View className="w-full bg-white mb-4">
+          <View className="w-full flex flex-row justify-start items-center p-4 gap-3 mt-2  bg-white">
+              <TouchableOpacity onPress={() => router.back()} className="flex flex-row items-center justify-center">
+                  <Image source={icons.backArrow} className="h-7 w-7 px-4" resizeMode="contain"></Image>
+              </TouchableOpacity>
+              <Text className="text-[18px] font-rubik-bold text-black justify-center">Add Rooms</Text>
+          </View>
+      </View>
+
       <TextInput
         style={styles.input}
         placeholder="Room Name"
