@@ -17,6 +17,7 @@ export default function CartScreen({ navigation }) {
     const [totalNoDiscountPrice, setTotalNoDiscountPrice] = useState(0);
     const [discountAmt, setDiscountAmt] = useState(0);
     const [isLoading, setIsLoading] = useState(true);
+    const [finalClicked, setFinalClicked] = useState(false);
     
     useEffect(() => {
         setTotalPrice(getTotalPrice());
@@ -68,6 +69,7 @@ export default function CartScreen({ navigation }) {
 
 
     const handleProceedOrder = async() => {
+        setFinalClicked(true);
         const orderData = {
             uid: user.userId,
             username: user.name,
@@ -78,7 +80,8 @@ export default function CartScreen({ navigation }) {
             delivered: false,
             createdAt: serverTimestamp(),
             paymentmethod: 'cod',
-            amount: totalPrice
+            amount: totalPrice,
+            cart: cart
         }
 
         try {
@@ -87,6 +90,7 @@ export default function CartScreen({ navigation }) {
             setIsLoading(true);
             router.replace('/(root)/order-success');
         } catch (error) {
+            setFinalClicked(false);
             console.error('Error placing order:', error);
             Alert.alert('Error', 'Failed to place order. Please try again.');
         }
@@ -157,12 +161,24 @@ export default function CartScreen({ navigation }) {
                                 <Image source={icons.shield} className="w-8 h-8"/>
                             </View>
                         </TouchableOpacity>
-                        <TouchableOpacity className="py-5 px-5 bg-gray-100 rounded-lg shadow-black-200 w-full" onPress={handleProceedOrder}>
+
+                        {
+                        finalClicked
+                        ? <TouchableOpacity className="py-5 px-5 bg-green-100 rounded-lg shadow-black-200 w-full">
+                            <View className="w-full flex-row justify-between items-center">
+                                <Text className="font-rubik-medium text-[16px]">Processing...</Text>
+                                <Image source={icons.wallet} className="w-8 h-8"/>
+                            </View>
+                        </TouchableOpacity>
+                        : <TouchableOpacity className="py-5 px-5 bg-gray-100 rounded-lg shadow-black-200 w-full" onPress={handleProceedOrder}>
                             <View className="w-full flex-row justify-between items-center">
                                 <Text className="font-rubik-medium text-[16px]">Cash On Delivery - available</Text>
                                 <Image source={icons.wallet} className="w-8 h-8"/>
                             </View>
                         </TouchableOpacity>
+                        }
+
+                        
                     </View>
                 </View>
             </ScrollView>

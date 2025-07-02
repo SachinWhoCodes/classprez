@@ -54,9 +54,10 @@ export default function ListenOrders() {
     );
   }
 
+
   return (
-    <ScrollView className="p-4 bg-white">
-        <View className="w-full bg-white mb-4">
+    <ScrollView className="">
+        <View className="w-full bg-white mb-5">
             <View className="w-full flex flex-row justify-start items-center p-4 gap-3 mt-2  bg-white">
                 <TouchableOpacity onPress={() => router.back()} className="flex flex-row items-center justify-center">
                     <Image source={icons.backArrow} className="h-7 w-7 px-4" resizeMode="contain"></Image>
@@ -64,27 +65,72 @@ export default function ListenOrders() {
                 <Text className="text-[18px] font-rubik-bold text-black justify-center">Your Orders</Text>
             </View>
         </View>
-      {orders.map((order) => (
-        <View
-          key={order.id}
-          className="flex-row justify-between items-center bg-gray-100 p-4 rounded-xl mb-3"
-        >
-          <View>
-            <Text className="text-lg font-rubik-medium">Amount: Rs {order.amount}</Text>
-            <Text className="text-lg font-rubik-medium">Payment Method: {order.paymentmethod}</Text>
-            <Text className="text-md font-rubik-medium">Order Id: {order.id}</Text>
-            <Text className="text-sm text-gray-600">
-              {order.address.map((item) => {
-                <Text>{item}</Text>
-              })}
-            </Text>
-          </View>
-          
-          
+        <View className="p-3">
+            {orders.map((order) => (
+            <View
+              key={order.id}
+              className="flex-col justify-start items-start  p-4 rounded-xl mb-3 bg-white">
+                <View className="w-full flex-row justify-between items-center mb-4">
+                  <Text className="text-lg font-rubik-medium">Ph: {order.phone}</Text>
+                  <Text className="text-lg font-rubik-medium text-primary-300">Amount: Rs {order.amount}</Text>
+                </View>
+                <View>
+                  <Text className="text-lg font-rubik-medium">Payment Method: {order.paymentmethod}</Text>
+                  <Text className="text-md font-rubik-medium text-gray-500">Order Id: {order.id}</Text>
+                </View>
+
+                
+
+              <View className="mt-4">
+                {order.cart && (
+                  <View className="mt-2">
+                    <Text className="font-bold mb-1">Order Items:</Text>
+                    {Object.values(order.cart).map((item, id) => (
+                      <View key={id} className="flex-row justify-between w-full mb-1">
+                        <Text className="text-base">{item.name}</Text>
+                        <View className="flex-row">
+                          <Text className="text-base">Qty: {item.quantity}</Text>
+                          <Text className="text-base"> X Rs {item.finalPrice}</Text>
+                          <Text className="text-base"> = Rs {item.finalPrice * item.quantity}</Text>
+                        </View>
+                        
+                      </View>
+                    ))}
+                  </View>
+                )}
+              </View>
+
+
+              <View className="w-full mt-5 flex-col">
+                <Text className="text-lg font-rubik-medium">Order Status</Text>
+                <View className="flex-row justify-start items-center">
+                  <Text className="text-md font-rubik text-primary-300">Ordered</Text>
+                  {
+                    order.accepted
+                    ? <Text className="text-md font-rubik text-primary-300"> -- Accepted</Text>
+                    : <Text className="text-md font-rubik text-gray-300"> -- Accepted</Text>
+                  }
+                  {
+                    order.dispatched
+                    ? <Text className="text-md font-rubik text-primary-300"> -- Dispatched</Text>
+                    : <Text className="text-md font-rubik text-gray-300"> -- Dispatched</Text>
+                  }
+                  {
+                    order.delivered
+                    ? <Text className="text-md font-rubik text-primary-300"> -- Delivered</Text>
+                    : <Text className="text-md font-rubik text-gray-300"> -- Delivered</Text>
+                  }
+                </View>
+              </View>
+
+              
+              
+            </View>
+          ))}
         </View>
-      ))}
+      
 
-
+      <View className="h-[150px]"></View>
       
     </ScrollView>
   );

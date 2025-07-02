@@ -16,11 +16,11 @@ export default function Admin(){
             <View className="w-full mt-4 p-4 flex-col justify-start items-center gap-4">
 
 
-                <TouchableOpacity className="w-full p-4 rounded-md bg-yellow-400 flex-row justify-center items-center" onPress={() => router.push('/(admin)/manage-rooms')}>
+                <TouchableOpacity className="w-full p-4 rounded-md bg-yellow-400 flex-row justify-center items-center" onPress={() => router.push('/(admin)/listen-orders')}>
                     <Text className="text-black font-rubik-bold">Listen Live Food Orders</Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity className="w-full p-4 rounded-md bg-yellow-400 flex-row justify-center items-center" onPress={() => router.push('/(admin)/view-users')}>
+                <TouchableOpacity className="w-full p-4 rounded-md bg-yellow-400 flex-row justify-center items-center" onPress={() => router.push('/(admin)/order-history')}>
                     <Text className="text-black font-rubik-bold">Order History</Text>
                 </TouchableOpacity>
 

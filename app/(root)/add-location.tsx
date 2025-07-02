@@ -9,7 +9,7 @@ import { useLocationContext } from '../../context/locationContext';
 
 
 export default function LocationSelectorScreen() {
-  const {addLocation} = useLocationContext(); 
+  const { addLocation } = useLocationContext(); 
   const [region, setRegion] = useState(null);
   const [city, setCity] = useState('Karera, Madhya Pradesh');
   const [loading, setLoading] = useState(true);

@@ -1,5 +1,4 @@
 import { Card, FeaturedCard } from "@/components/card";
-import Filters from "@/components/filter";
 import Search from "@/components/search";
 import icons from "@/constants/icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -98,7 +97,7 @@ const Food = () => {
           <View className="flex flex-row items-center justify-between mt-5 w-full mb-3">
               <View className="flex flex-row items-center">
                 <Image
-                  source={icons.google}
+                  source={icons.shield}
                   className="size-10 rounded-full mr-1"
                 />
 
@@ -165,7 +164,7 @@ const Food = () => {
           </View>
 
 
-          <Filters />
+          {/* <Filters /> */}
 
           <View className="w-full flex-col justify-start items-start mt-5">
             <View className="flex flex-row items-center justify-between w-full">

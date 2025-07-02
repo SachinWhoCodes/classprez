@@ -3,8 +3,8 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 const LocationContext = createContext();
 
-export const LocationContextProvider = ({children}) =>{
-    const [locationC, setLocation] = useState({})
+export const LocationContextProvider = ({ children }) => {
+    const [locationC, setLocation] = useState({});
     const [isLocationSet, SetIsLocationSet] = useState(false);
     const [isLocationLoaded, SetIsLocationLoaded] = useState(false);
 
@@ -12,44 +12,45 @@ export const LocationContextProvider = ({children}) =>{
         const loadLocation = async () => {
             try {
                 const storedLocation = await AsyncStorage.getItem('location');
-                if(storedLocation){
+                if (storedLocation) {
                     setLocation(JSON.parse(storedLocation));
                     SetIsLocationSet(true);
                 }
-            } catch (e){
+            } catch (e) {
                 console.error("Error while retrieving location data from async storage", e);
-            } finally{
+            } finally {
                 SetIsLocationLoaded(true);
             }
-        }
-    }, [])
+        };
 
+        loadLocation(); // ✅ CALL THE FUNCTION
+    }, []);
 
     useEffect(() => {
-        if(locationC){
+        if (locationC) {
             AsyncStorage.setItem('location', JSON.stringify(locationC));
         }
-    }, [location]);
-
+    }, [locationC]); // ✅ Correct dependency
 
     const addLocation = (item) => {
-        if(!isLocationLoaded) return;
+        if (!isLocationLoaded) return;
         setLocation(item);
-        isLocationSet(true);
-        isLocationLoaded(true);
-    }
+        SetIsLocationSet(true); // ✅ Proper setter
+        SetIsLocationLoaded(true);
+    };
 
-
-    return <LocationContext.Provider value={{
+    return (
+        <LocationContext.Provider value={{
             addLocation,
             locationC,
             isLocationSet,
             isLocationLoaded
         }}>
-        {children}
-    </LocationContext.Provider>
-}
+            {children}
+        </LocationContext.Provider>
+    );
+};
 
 export const useLocationContext = () => {
     return useContext(LocationContext);
-}
+};

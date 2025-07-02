@@ -2,7 +2,7 @@ import icons from "@/constants/icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { Image, SafeAreaView, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { Alert, Image, SafeAreaView, ScrollView, Text, TouchableOpacity, View } from "react-native";
 
 
 const Account = () => {
@@ -63,28 +63,28 @@ const Account = () => {
                 {/* buttons */}
 
                 <View className="w-full p-4 mt-5 flex-col justify-start items-start gap-4">
-                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black w-full">
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black w-full" onPress={() => router.push("/(root)/cart")}>
                         <View className="w-full flex-row justify-between items-center">
-                            <Text className="font-rubik-medium text-[16px]">Saved Addresses</Text>
-                            <Image source={icons.location}  className="w-8 h-8"/>
+                            <Text className="font-rubik-medium text-[16px]">Cart</Text>
+                            <Image source={icons.cutlery}  className="w-8 h-8"/>
                         </View>
                     </TouchableOpacity>
 
-                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full">
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Alert.alert("Contact Us", "You can call us directly at +91 0000000000")}>
                         <View className="w-full flex-row justify-between items-center">
-                            <Text className="font-rubik-medium text-[16px]">Chat With Us</Text>
-                            <Image source={icons.chat} className="w-8 h-8"/>
+                            <Text className="font-rubik-medium text-[16px]">Contact Us</Text>
+                            <Image source={icons.phone} className="w-8 h-8"/>
                         </View>
                     </TouchableOpacity>
 
-                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full">
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => router.push("/(root)/(tabs)/your-orders")}>
                         <View className="w-full flex-row justify-between items-center">
-                            <Text className="font-rubik-medium text-[16px]">Payment History</Text>
+                            <Text className="font-rubik-medium text-[16px]">Order History</Text>
                             <Image source={icons.wallet} className="w-8 h-8"/>
                         </View>
                     </TouchableOpacity>
 
-                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full">
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Alert.alert("Data Secured", "Your data is secured")}>
                         <View className="w-full flex-row justify-between items-center">
                             <Text className="font-rubik-medium text-[16px]">Privacy Policy</Text>
                             <Image source={icons.shield} className="w-8 h-8"/>
@@ -92,7 +92,7 @@ const Account = () => {
                     </TouchableOpacity>
 
 
-                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full">
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Alert.alert("Read on site", "visit our website to read t&c")}>
                         <View className="w-full flex-row justify-between items-center">
                             <Text className="font-rubik-medium text-[16px]">Terms & Conditions</Text>
                             <Image source={icons.info} className="w-8 h-8"/>
