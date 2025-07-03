@@ -7,6 +7,8 @@ const Welcome = () => {
     const handleLogin = () => {
         router.push("/sign-in");
     }
+
+
     return (
         <SafeAreaView className='bg-white h-full'>
             <ScrollView contentContainerClassName='h-full'>

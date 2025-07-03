@@ -4,7 +4,7 @@
     "slug": "hotel-kankane-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/kankane_logo.png",
     "scheme": "hotelkankaneapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
@@ -16,7 +16,8 @@
         "foregroundImage": "./assets/images/kankane_logo.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.sachinwhocodes.hotelkankaneapp"
     },
     "web": {
       "bundler": "metro",
@@ -51,6 +52,12 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "33dbe3ff-b97d-4b8d-8368-472dc140f25e"
+      }
     }
   }
 }

@@ -1,4 +1,5 @@
 import icons from "@/constants/icons";
+import { useAuth } from "@/context/authContext";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
@@ -7,12 +8,19 @@ import { Alert, Image, SafeAreaView, ScrollView, Text, TouchableOpacity, View } 
 
 const Account = () => {
 
+    const {logout} = useAuth();
+
     const [user, setUser] = useState({
         name: "Guest",
         email: "your@mail.com",
         phone: "0000000000",
         userId: "abc_userId"
     })
+
+    const handleLogout = () => {
+        logout();
+        router.push('/(auth)/welcome');
+    }
 
     useEffect(() => {
         const fetchUserFromLocalStorage = async () => {
@@ -101,7 +109,7 @@ const Account = () => {
                 </View>
 
                 <View className="w-full p-4 flex-col justify-start items-center mt-7 mb-40">
-                    <TouchableOpacity>
+                    <TouchableOpacity onPress={handleLogout}>
                         <Text className="text-lg font-rubik-medium text-gray-400">Logout</Text>
                     </TouchableOpacity>
                     <Text className="text-[9px] font-rubik-light text-gray-400 mt-1">{user.userId}</Text>
