@@ -1,6 +1,6 @@
 import { Stack, useRouter, useSegments } from "expo-router";
 import { useEffect } from "react";
-import { AuthContextProvider, useAuth } from '../../context/authContext';
+import { useAuth } from '../../context/authContext';
 
 function AuthLayout() {
   const { isAuthenticated } = useAuth();
@@ -23,8 +23,6 @@ function AuthLayout() {
 
 export default function Layout() {
   return (
-    <AuthContextProvider>
       <AuthLayout />
-    </AuthContextProvider>
   );
 }

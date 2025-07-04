@@ -4,8 +4,8 @@ import { db } from "@/firebaseConfig";
 import { router, useLocalSearchParams } from "expo-router";
 import { collection, onSnapshot } from "firebase/firestore";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Dimensions, Image, Platform, SafeAreaView, ScrollView, Text, TouchableOpacity, View } from "react-native";
-
+import { ActivityIndicator, Dimensions, Image, Platform, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from 'react-native-safe-area-context';
 export default function RoomView() {
   const params = useLocalSearchParams<{ id: string }>();
   const [room, setRoom] = useState(null);

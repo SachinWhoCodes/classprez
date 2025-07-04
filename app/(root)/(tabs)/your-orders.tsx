@@ -4,6 +4,7 @@ import icons from "@/constants/icons";
 import { router } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { db } from "../../../firebaseConfig"; // Adjust path as needed
 
 export default function ListenOrders() {
@@ -56,7 +57,8 @@ export default function ListenOrders() {
 
 
   return (
-    <ScrollView className="">
+    <SafeAreaView className="flex-1 bg-white">
+    <ScrollView className="flex-1 bg-gray-100">
         <View className="w-full bg-white mb-5">
             <View className="w-full flex flex-row justify-start items-center p-4 gap-3 mt-2  bg-white">
                 <TouchableOpacity onPress={() => router.back()} className="flex flex-row items-center justify-center">
@@ -133,5 +135,6 @@ export default function ListenOrders() {
       <View className="h-[150px]"></View>
       
     </ScrollView>
+    </SafeAreaView>
   );
 }

@@ -3,8 +3,8 @@ import { useAuth } from "@/context/authContext";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { Alert, Image, SafeAreaView, ScrollView, Text, TouchableOpacity, View } from "react-native";
-
+import { Alert, Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const Account = () => {
 
@@ -43,8 +43,8 @@ const Account = () => {
     },[])
 
     return (
-        <SafeAreaView className="h-full">
-            <ScrollView contentContainerStyle={{ justifyContent: 'flex-start', alignItems: 'center'}} className="w-full h-full">
+        <SafeAreaView className="flex-1 bg-white">
+            <ScrollView contentContainerStyle={{ justifyContent: 'flex-start', alignItems: 'center'}} className="w-full h-full bg-gray-100">
 
             <View className="w-full flex flex-col justify-start items-start">
                 <View className="w-full p-3 min-h-4 bg-white">

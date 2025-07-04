@@ -4,12 +4,14 @@ import { db } from "@/firebaseConfig";
 import { router, useLocalSearchParams } from "expo-router";
 import { collection, onSnapshot } from "firebase/firestore";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Dimensions, Image, SafeAreaView, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Dimensions, Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-export default function RoomView() {
+export default function RoomViewTicket() {
 
     const today = new Date();
 
+    // make handle procedd function
 
     const now = new Date();
     const formatted = `${now.getDate()}-${now.getMonth() + 1}-${now.getFullYear()} ${now.getHours()}:${now.getMinutes()}:${now.getSeconds()}`;
@@ -17,7 +19,7 @@ export default function RoomView() {
     tomorrow.setDate(today.getDate() + 1);
     const params = useLocalSearchParams<{ id: string }>();
     const formattedtomorrow = `${tomorrow.getDate()}-${tomorrow.getMonth() + 1}-${tomorrow.getFullYear()}`;
-  const [room, setRoom] = useState(null);
+    const [room, setRoom] = useState(null);
 
   console.log("Room ID:", params.id);
   useEffect(() => {
@@ -38,6 +40,8 @@ export default function RoomView() {
   }
 
   const windowHeight = Dimensions.get("window").height;
+
+
 
   return (
 
@@ -111,7 +115,7 @@ export default function RoomView() {
 
           <TouchableOpacity className="flex-1 flex flex-row items-center justify-center bg-primary-300 py-3 rounded-full shadow-md shadow-zinc-400">
             <Text className="text-white text-lg text-center font-rubik-bold">
-              Pay & Confirm
+              Confirm Booking
             </Text>
           </TouchableOpacity>
         </View>

@@ -2,8 +2,8 @@ import icons from "@/constants/icons";
 import { useCart } from "@/context/cartContext";
 import { router } from "expo-router";
 import React, { useEffect, useState } from "react";
-import { ActivityIndicator, FlatList, Image, SafeAreaView, Text, TouchableOpacity, View } from "react-native";
-
+import { ActivityIndicator, FlatList, Image, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function CartScreen() {
     const { cart, updateQuantity, getTotalPrice, setCart, cartLoaded, getTotalNoDiscountPrice, getDiscount } = useCart();
@@ -37,7 +37,7 @@ export default function CartScreen() {
     
 
     return (
-        <SafeAreaView >
+        <SafeAreaView className="flex-1 bg-white">
             <View className="h-full w-full">
             <View className="w-full bg-white mb-4">
                 <View className="w-full flex flex-row justify-start items-center p-4 gap-3 mt-2  bg-white">
@@ -48,7 +48,7 @@ export default function CartScreen() {
                 </View>
             </View>
 
-            <View className="w-full flex-col justify-start items-center">
+            <View className="w-full flex-col justify-start items-center bg-gray-100 flex-1">
                     <FlatList
                         data={cart}
                         renderItem={({ item }) => (

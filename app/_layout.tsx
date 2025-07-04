@@ -1,6 +1,8 @@
+import { AuthContextProvider } from '@/context/authContext';
 import { useFonts } from 'expo-font';
 import { SplashScreen, Stack } from "expo-router";
 import { useEffect } from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import "./global.css";
 
 export default function RootLayout() {
@@ -22,5 +24,10 @@ export default function RootLayout() {
 
   if(!fontsLoaded) return null;
 
-  return <Stack screenOptions={{ headerShown: false }} />;
+  return (<AuthContextProvider>
+    <SafeAreaProvider>
+      <Stack screenOptions={{ headerShown: false }} />;
+    </SafeAreaProvider>
+  </AuthContextProvider>);
+  
 }

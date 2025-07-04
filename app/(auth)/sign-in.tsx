@@ -3,7 +3,8 @@ import images from '@/constants/images';
 import { useAuth } from '@/context/authContext';
 import { router } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Alert, Image, SafeAreaView, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, Image, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function SignIn(){
 

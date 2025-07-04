@@ -1,16 +1,16 @@
 import icons from '@/constants/icons'
 import images from '@/constants/images'
 import { router } from 'expo-router'
-import { Image, SafeAreaView, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 const Welcome = () => {
     const handleLogin = () => {
         router.push("/sign-in");
     }
 
-
     return (
-        <SafeAreaView className='bg-white h-full'>
+        <SafeAreaView className='bg-white flex-1'>
             <ScrollView contentContainerClassName='h-full'>
                 <Image source={images.onboarding} className='w-full h-4/6' resizeMode='contain'/>
 
