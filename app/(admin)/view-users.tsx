@@ -4,6 +4,7 @@ import icons from "@/constants/icons";
 import { router } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { db } from "../../firebaseConfig"; // Adjust path as needed
 
 export default function ViewUsers() {
@@ -11,7 +12,6 @@ export default function ViewUsers() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    0
     const unsub = onSnapshot(collection(db, "users"), (snapshot) => {
       const data = snapshot.docs.map((doc) => ({
         id: doc.id,
@@ -35,6 +35,7 @@ export default function ViewUsers() {
   }
 
   return (
+    <SafeAreaView>
     <ScrollView className="p-4 bg-white">
         <View className="w-full bg-white mb-4">
             <View className="w-full flex flex-row justify-start items-center p-4 gap-3 mt-2  bg-white">
@@ -44,7 +45,9 @@ export default function ViewUsers() {
                 <Text className="text-[18px] font-rubik-bold text-black justify-center">View Users</Text>
             </View>
         </View>
-      {users.map((user) => (
+
+    </ScrollView>
+    {users.map((user) => (
         <View
           key={user.uid}
           className="flex-row justify-between items-center bg-gray-100 p-4 rounded-xl mb-3"
@@ -57,9 +60,6 @@ export default function ViewUsers() {
           </View>
         </View>
       ))}
-
-
-      
-    </ScrollView>
+      </SafeAreaView>
   );
 }

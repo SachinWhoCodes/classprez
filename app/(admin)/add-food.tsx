@@ -1,10 +1,10 @@
 import icons from '@/constants/icons';
+import { Picker } from '@react-native-picker/picker';
 import { router } from 'expo-router';
 import { doc, setDoc } from 'firebase/firestore';
 import React, { useState } from 'react';
 import { Alert, Button, Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { db } from '../../firebaseConfig';
-
 
 export default function AddFoodScreen({ navigation }){
   const [name, setName] = useState('');
@@ -13,6 +13,7 @@ export default function AddFoodScreen({ navigation }){
   const [imageUrl, setImageUrl] = useState('');
   const [discount, setDiscount] = useState('');
   const [finalPrice, setfinalPrice] = useState('');
+  const [selectedValue, setSelectedValue] = useState('Breakfast');
   const [foodId, setfoodId] = useState(Date.now().toString());
 
   const handleAddfood = async () => {
@@ -37,9 +38,8 @@ export default function AddFoodScreen({ navigation }){
       discount: parseFloat(discount),
       finalPrice: parseFloat(finalPrice),
       description,
-      availability: true,
-      ac: true,
       featured: true,
+      category: selectedValue,
       imageUrl: imageUrl || 'https://hinduintellectual.com/images/placeholder.jpg', // Fallback image
     };
 
@@ -53,6 +53,7 @@ export default function AddFoodScreen({ navigation }){
       setImageUrl('');
       setDiscount('');
       setfinalPrice('');
+      setSelectedValue('Breakfast');
       setfoodId(Date.now().toString());
     //   navigation.goBack(); // Navigate back to FoodList
     } catch (error) {
@@ -113,6 +114,34 @@ export default function AddFoodScreen({ navigation }){
         value={imageUrl}
         onChangeText={setImageUrl}
       />
+
+    <Picker 
+    selectedValue={selectedValue} 
+    onValueChange={(itemValue, itemIndex) => setSelectedValue(itemValue)} 
+    style={styles.input}>
+      <Picker.Item label="Breakfast" value="Breakfast" />
+      <Picker.Item label="Salad" value="Salad" />
+      <Picker.Item label="Indian Bread" value="Indian Bread" />
+      <Picker.Item label="Noodles" value="Noodles" />
+      <Picker.Item label="South Indian" value="South Indian" />
+      <Picker.Item label="Pasta" value="Pasta" />
+      <Picker.Item label="Soya Chaap" value="Soya Chaap" />
+      <Picker.Item label="Papad" value="Papad" />
+      <Picker.Item label="Veg Starter" value="Veg Starter" />
+      <Picker.Item label="Soup" value="Soup" />
+      <Picker.Item label="Burger's Sandwich" value="Burger's Sandwich" />
+      <Picker.Item label="Pizza" value="Pizza" />
+      <Picker.Item label="Chinese" value="Chinese" />
+      <Picker.Item label="Paneer" value="Paneer" />
+      <Picker.Item label="Sabji" value="Sabji" />
+      <Picker.Item label="Rice" value="Rice" />
+      <Picker.Item label="Raita" value="Raita" />
+      <Picker.Item label="Dal" value="Dal" />
+      <Picker.Item label="Shakes" value="Shakes" />
+      <Picker.Item label="Ice Cream" value="Ice Cream" />
+      <Picker.Item label="Sweets" value="Sweets" />
+    </Picker>
+
       <Button title="Add food" onPress={handleAddfood} />
     </View>
   );
