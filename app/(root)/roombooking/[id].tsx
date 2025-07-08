@@ -1,17 +1,47 @@
 import icons from "@/constants/icons";
 import { db } from "@/firebaseConfig";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import { router, useLocalSearchParams } from "expo-router";
-import { collection, onSnapshot } from "firebase/firestore";
+import { addDoc, collection, doc, onSnapshot, serverTimestamp, updateDoc } from "firebase/firestore";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Dimensions, Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Alert, Dimensions, Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function RoomViewTicket() {
 
     const today = new Date();
+    const [isLoading, setIsLoading] = useState(true);
+    const [finalClicked, setFinalClicked] = useState(false);
+    const [user, setUser] = useState({
+        name: "Guest",
+        email: "your@mail.com",
+        phone: "0000000000",
+        userId: "abc_userId"
+    })
 
-    // make handle procedd function
+    useEffect(() => {
+        const fetchUserFromLocalStorage = async () => {
+            try{
+                const userDataFromLocalStorage = await AsyncStorage.getItem("userData");
+                if(userDataFromLocalStorage){
+                    const userData = JSON.parse(userDataFromLocalStorage);
+                    setUser({
+                        name: userData.username || "Guest",
+                        email: userData.email || "your@mail.com",
+                        phone: userData.phone || "0000000000",
+                        userId: userData.userId || "abc_userId"
+                    })
+                }
+            } catch(e){
+                console.log("Error fetching user data from local storage", e);  
+            }
+        }
+        fetchUserFromLocalStorage();
+        setIsLoading(false);
+    },[])
+
+    
 
     const now = new Date();
     const formatted = `${now.getDate()}-${now.getMonth() + 1}-${now.getFullYear()} ${now.getHours()}:${now.getMinutes()}:${now.getSeconds()}`;
@@ -40,6 +70,40 @@ export default function RoomViewTicket() {
   }
 
   const windowHeight = Dimensions.get("window").height;
+
+
+  const handleBooking = async() => {
+      setFinalClicked(true);
+      const bookingData = {
+          uid: user.userId,
+          username: user.name,
+          phone: user.phone,
+          bookedAt: serverTimestamp(),
+          paymentmethod: 'cod',
+          amount: room.finalPrice,
+          room: room.name,
+          roomId: room.id
+      }
+
+      try {
+          await addDoc(collection(db, "bookings"), bookingData);
+          setIsLoading(true);
+          toggleAvailability(room.id, room.availability);
+          router.replace('/(root)/your-bookings');
+      } catch (error) {
+          setFinalClicked(false);
+          console.error('Error booking:', error);
+          Alert.alert('Error', 'Failed to Book room. Please try again.');
+      }
+    }
+
+
+    const toggleAvailability = async (roomId, currentStatus) => {
+      const roomRef = doc(db, "hotelRooms", roomId);
+      await updateDoc(roomRef, {
+        availability: !currentStatus,
+      });
+    };
 
 
 
@@ -112,12 +176,20 @@ export default function RoomViewTicket() {
              Rs {room.finalPrice}
             </Text>
           </View>
-
-          <TouchableOpacity className="flex-1 flex flex-row items-center justify-center bg-primary-300 py-3 rounded-full shadow-md shadow-zinc-400">
-            <Text className="text-white text-lg text-center font-rubik-bold">
-              Confirm Booking
-            </Text>
-          </TouchableOpacity>
+          {
+            finalClicked
+            ?<TouchableOpacity className="flex-1 flex flex-row items-center justify-center bg-green-300 py-3 rounded-full shadow-md shadow-zinc-400" >
+              <Text className="text-white text-lg text-center font-rubik-bold">
+                Processing...
+              </Text>
+            </TouchableOpacity>
+            :<TouchableOpacity className="flex-1 flex flex-row items-center justify-center bg-primary-300 py-3 rounded-full shadow-md shadow-zinc-400" onPress={handleBooking}>
+              <Text className="text-white text-lg text-center font-rubik-bold">
+                Confirm Booking
+              </Text>
+            </TouchableOpacity>
+          }
+          
         </View>
       </View>
     </SafeAreaView>

@@ -24,10 +24,12 @@ export default function RootLayout() {
 
   if(!fontsLoaded) return null;
 
-  return (<AuthContextProvider>
+  return (
     <SafeAreaProvider>
-      <Stack screenOptions={{ headerShown: false }} />;
+      <AuthContextProvider>
+      <Stack screenOptions={{ headerShown: false }} />
+      </AuthContextProvider>
     </SafeAreaProvider>
-  </AuthContextProvider>);
+  );
   
 }

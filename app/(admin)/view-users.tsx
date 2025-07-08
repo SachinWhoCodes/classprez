@@ -11,6 +11,7 @@ export default function ViewUsers() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    0
     const unsub = onSnapshot(collection(db, "users"), (snapshot) => {
       const data = snapshot.docs.map((doc) => ({
         id: doc.id,

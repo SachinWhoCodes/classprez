@@ -5,7 +5,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router, useLocalSearchParams } from "expo-router";
 import { collection, onSnapshot } from "firebase/firestore";
 import React, { useEffect, useState } from "react";
-import { ActivityIndicator, Alert, FlatList, Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, FlatList, Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { db } from "../../../firebaseConfig";
 
@@ -114,7 +114,7 @@ const Rooms = () => {
               </View>
                 <TouchableOpacity 
                   className="flex flex-row items-center justify-center"
-                  onPress={() => Alert.alert("Feature in dev", "This feature will be available from next app update")}>
+                  onPress={() => router.push('/(root)/your-bookings')}>
                     <View className="flex-row justify-start items-center gap-2">
                       <Image source={icons.star} className="size-6" />
                       <Text className="text-primary-300 text-lg font-rubik-medium">Your Bookings</Text>

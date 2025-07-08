@@ -41,17 +41,26 @@ export default function ListenOrders() {
   },[])
 
   useEffect(() => {
-    const q = query(collection(db, "orders"), where("uid", "==", user.userId), orderBy("createdAt", "desc"));
-    const unsub = onSnapshot(q, (snapshot) => {
-      const data = snapshot.docs.map((doc) => ({
-        id: doc.id,
-        ...doc.data(),
-      }));
-      setOrders(data);
-      setLoading(false);
-    });
-    return () => unsub();
-  }, []);
+  console.log("userID:", user?.userId); // Add this
+  if (!user?.userId) return;
+
+  const q = query(
+    collection(db, "orders"),
+    where("uid", "==", user.userId),
+    orderBy("createdAt", "desc")
+  );
+
+  const unsub = onSnapshot(q, (snapshot) => {
+    const data = snapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    }));
+    setOrders(data);
+    setLoading(false);
+  });
+
+  return () => unsub();
+}, [user?.userId]);
 
 
   if (loading) {

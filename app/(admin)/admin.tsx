@@ -1,9 +1,11 @@
 import icons from "@/constants/icons";
 import { router } from "expo-router";
 import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function Admin(){
     return(
+        <SafeAreaView className="flex-1 bg-white">
         <ScrollView>
             <View className="w-full bg-white mb-4">
                 <View className="w-full flex flex-row justify-start items-center p-4 gap-3 mt-2  bg-white">
@@ -73,5 +75,6 @@ export default function Admin(){
                 </View>
             </View>
         </ScrollView>
+        </SafeAreaView>
     );
 }

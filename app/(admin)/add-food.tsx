@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 import { Alert, Button, Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { db } from '../../firebaseConfig';
 
+
 export default function AddFoodScreen({ navigation }){
   const [name, setName] = useState('');
   const [price, setPrice] = useState('');

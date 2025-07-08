@@ -169,12 +169,20 @@ export default function RoomView() {
              Rs {room.finalPrice}
             </Text>
           </View>
-
-          <TouchableOpacity className="flex-1 flex flex-row items-center justify-center bg-primary-300 py-3 rounded-full shadow-md shadow-zinc-400" onPress={handleBookingPress}>
-            <Text className="text-white text-lg text-center font-rubik-bold">
-              Book Now
-            </Text>
-          </TouchableOpacity>
+          {
+            room.availability
+            ?<TouchableOpacity className="flex-1 flex flex-row items-center justify-center bg-primary-300 py-3 rounded-full shadow-md shadow-zinc-400" onPress={handleBookingPress}>
+              <Text className="text-white text-lg text-center font-rubik-bold">
+                Book Now
+              </Text>
+            </TouchableOpacity>
+            :<TouchableOpacity className="flex-1 flex flex-row items-center justify-center bg-gray-300 py-3 rounded-full shadow-md shadow-zinc-400">
+              <Text className="text-white text-lg text-center font-rubik-bold">
+                Already Booked
+              </Text>
+            </TouchableOpacity>
+          }
+          
         </View>
       </View>
     </SafeAreaView>
