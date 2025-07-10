@@ -53,7 +53,7 @@ export default function Admin(){
                 </TouchableOpacity>
             </View>
 
-            <View className="w-full p-4 flex-col justify-start items-center mt-7">
+            {/* <View className="w-full p-4 flex-col justify-start items-center mt-7">
                 <View className="bg-white w-full p-4 rounded-lg ">
                     <Text className="text-[16px] font-rubik-bold">Facing any issue? Contact Developer</Text>
                     <View className="w-full flex-col justify-start items-center gap-2 mt-6">
@@ -73,7 +73,7 @@ export default function Admin(){
                         </View>
                     </View>
                 </View>
-            </View>
+            </View> */}
         </ScrollView>
         </SafeAreaView>
     );

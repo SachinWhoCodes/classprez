@@ -6,12 +6,14 @@ import { ActivityIndicator, Alert, Button, Dimensions, Image, ScrollView, Text, 
 import MapView, { Marker } from 'react-native-maps';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocationContext } from '../../context/locationContext';
+import { useMapContext } from '../../context/mapContext';
 
 
 
 export default function LocationSelectorScreen() {
   const { addLocation } = useLocationContext(); 
-  const [region, setRegion] = useState(null);
+  // const [region, setRegion] = useState(null);
+  const { isLocationFetched, region, setRegion } = useMapContext();
   const [city, setCity] = useState('Karera, Madhya Pradesh');
   const [loading, setLoading] = useState(true);
   const allowedCity = 'Karera'; 
@@ -22,23 +24,16 @@ export default function LocationSelectorScreen() {
   const [isMapSet, setIsMapSet] = useState(false);
 
   useEffect(() => {
-    (async () => {
-      const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== 'granted') {
-        Alert.alert('Permission to access location was denied');
-        return;
-      }
-
-      const location = await Location.getCurrentPositionAsync({});
-      setRegion({
-        latitude: location.coords.latitude,
-        longitude: location.coords.longitude,
-        latitudeDelta: 0.01,
-        longitudeDelta: 0.01,
-      });
+    if(isLocationFetched){
       setLoading(false);
-    })();
+    }
   }, []);
+
+  useEffect(() => {
+    if(isLocationFetched){
+      setLoading(false);
+    }
+  }, [isLocationFetched]);
 
   // useEffect(() => {
     

@@ -1,4 +1,5 @@
 import { AuthContextProvider } from '@/context/authContext';
+import { MapContextProvider } from '@/context/mapContext';
 import { useFonts } from 'expo-font';
 import { SplashScreen, Stack } from "expo-router";
 import { useEffect } from 'react';
@@ -26,9 +27,11 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
-      <AuthContextProvider>
-      <Stack screenOptions={{ headerShown: false }} />
-      </AuthContextProvider>
+      <MapContextProvider>
+        <AuthContextProvider>
+          <Stack screenOptions={{ headerShown: false }} />
+        </AuthContextProvider>
+      </MapContextProvider>
     </SafeAreaProvider>
   );
   
