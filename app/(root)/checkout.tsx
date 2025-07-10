@@ -81,7 +81,7 @@ export default function CartScreen({ navigation }) {
             delivered: false,
             createdAt: serverTimestamp(),
             paymentmethod: 'cod',
-            amount: totalPrice,
+            amount: totalPrice + 39,
             cart: cart
         }
 
@@ -113,7 +113,7 @@ export default function CartScreen({ navigation }) {
 
                 <View className="w-full flex-row justify-between items-center p-3">
                     <Text className="text-primary-300 font-rubik-bold text-[18px]">Total Amount</Text>
-                    <Text className="text-primary-300 font-rubik-bold text-[18px]">Rs {totalPrice}</Text>
+                    <Text className="text-primary-300 font-rubik-bold text-[18px]">Rs {totalPrice} + 39</Text>
                 </View>
 
                 <View className="w-full p-3 mt-2">
@@ -152,8 +152,12 @@ export default function CartScreen({ navigation }) {
                     />
                 </View>
 
+                <View className="w-full p-3 mt-5">
+                        <Text className="text-lg font-rubik-medium text-green-500">Delivery Charge : Rs 39</Text>
+                </View>
 
-                <View className="w-full p-3 mt-9">
+
+                <View className="w-full p-3 mt-20 mb-40">
                     <View className="w-full flex-col justify-start">
                         <Text className="text-primary-300 font-rubik-medium text-[16px] w-full text-center mb-5">Select Payment Method & Proceed</Text>
                         <TouchableOpacity className="py-5 px-5 bg-gray-100 rounded-lg shadow-black-200 w-full mb-3">

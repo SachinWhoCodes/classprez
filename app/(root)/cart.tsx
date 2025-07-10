@@ -48,7 +48,7 @@ export default function CartScreen() {
                 </View>
             </View>
 
-            <View className="w-full flex-col justify-start items-center bg-gray-100 flex-1">
+            <View className="w-full flex-col justify-start items-center bg-gray-100 flex-1 pb-20">
                     <FlatList
                         data={cart}
                         renderItem={({ item }) => (

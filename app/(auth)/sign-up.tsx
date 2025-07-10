@@ -2,7 +2,7 @@ import icons from '@/constants/icons';
 import images from '@/constants/images';
 import { useAuth } from '@/context/authContext';
 import { router } from 'expo-router';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Alert, Image, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -11,7 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 export default function SignUp(){
 
     const {register} = useAuth();
-
+    const [isRegisterClicked, setIsRegisterClicked] = useState(false);
 
     const emailRef = useRef("");
     const passwordRef = useRef("");
@@ -27,7 +27,7 @@ export default function SignUp(){
             Alert.alert('Hey Buddy, please fill all the details!!');
             return;
         }
-
+        setIsRegisterClicked(true);
         let response = await register(usernameRef.current, emailRef.current, phoneRef.current, passwordRef.current);
 
         console.log("got result: ", response);
@@ -47,40 +47,54 @@ export default function SignUp(){
                         
                         <View className='flex-row justify-start items-center bg-gray-50 shadow-md shadow-zinc-300 rounded-full p-[10px] gap-[10px] mb-[20px]'>
                             <Image source={icons.person} className='h-[25px] w-[25px]'/>
-                            <TextInput className='flex-1 font-rubik text-[15px] p-[5px] items-center' 
+                            <TextInput className='text-black flex-1 font-rubik text-[15px] p-[5px] items-center' 
                             placeholder='Enter Your Name' 
                             onChangeText={value => usernameRef.current = value}
+                            placeholderTextColor='gray'
                             ></TextInput>
                         </View>
 
                         <View className='flex-row justify-start items-center bg-gray-50 shadow-md shadow-zinc-300 rounded-full p-[10px] gap-[10px] mb-[20px]'>
                             <Image source={icons.person} className='h-[25px] w-[25px]'/>
-                            <TextInput className='flex-1 font-rubik text-[15px] p-[5px] items-center' 
+                            <TextInput className='flex-1 text-black font-rubik text-[15px] p-[5px] items-center' 
                             placeholder='Enter Your Phone Number' 
                             onChangeText={value => phoneRef.current = value}
+                            placeholderTextColor='gray'
                             ></TextInput>
                         </View>
 
                         <View className='flex-row justify-start items-center bg-gray-50 shadow-md shadow-zinc-300 rounded-full p-[10px] gap-[10px] mb-[20px]'>
                             <Image source={icons.person} className='h-[25px] w-[25px]'/>
-                            <TextInput className='flex-1 font-rubik text-[15px] p-[5px] items-center' 
+                            <TextInput className='flex-1 text-black font-rubik text-[15px] p-[5px] items-center' 
                             placeholder='Enter Your Email' 
                             onChangeText={value => emailRef.current = value}
+                            placeholderTextColor='gray'
                             ></TextInput>
                         </View>
 
                         <View className='flex-row justify-start items-center bg-gray-50 shadow-md shadow-zinc-300 rounded-full p-[10px] gap-[10px] mb-[20px]'>
                             <Image source={icons.person} className='h-[25px] w-[25px]'/>
-                            <TextInput className='flex-1 font-rubik text-[15px] p-[5px] items-center' 
+                            <TextInput className='text-black flex-1 font-rubik text-[15px] p-[5px] items-center' 
                             placeholder='Create a password' 
                             onChangeText={value => passwordRef.current = value}
                             secureTextEntry
+                            placeholderTextColor='gray'
                             ></TextInput>
                         </View>
 
-                        
-
-                        <TouchableOpacity className='bg-white shadow-md shadow-zinc-300 rounded-full w-full py-4 mt-10' onPress={handleSignUp}>
+                        {
+                            isRegisterClicked
+                            ?<TouchableOpacity className='bg-green-100 shadow-md shadow-zinc-300 rounded-full w-full py-4 mt-10' onPress={handleSignUp}>
+                            <View className='flex flex-row items-center justify-center gap-5'>
+                                <Image
+                                    source={icons.star}
+                                    className='w-5 h-5'
+                                    resizeMode='contain'
+                                />
+                                <Text className='text-lg font-rubik-medium text-black-300'>Processing...</Text>
+                            </View>
+                        </TouchableOpacity>
+                            :<TouchableOpacity className='bg-white shadow-md shadow-zinc-300 rounded-full w-full py-4 mt-10' onPress={handleSignUp}>
                             <View className='flex flex-row items-center justify-center gap-5'>
                                 <Image
                                     source={icons.star}
@@ -90,6 +104,9 @@ export default function SignUp(){
                                 <Text className='text-lg font-rubik-medium text-black-300'>Signup to Kankane</Text>
                             </View>
                         </TouchableOpacity>
+                        }
+
+                        
 
                         <Text className='text-danger text-right mt-[20px] w-full'>Privacy Policy & Terms</Text>
 

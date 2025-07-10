@@ -90,7 +90,7 @@ export default function ListenOrders() {
                 className="flex-col justify-start items-start  p-4 rounded-xl mb-3 bg-white">
                   <View className="w-full flex-row justify-between items-center mb-4">
                     <Text className="text-lg font-rubik-medium">Ph: {order.phone}</Text>
-                    <Text className="text-lg font-rubik-medium text-primary-300">Amount: Rs {order.amount}</Text>
+                    <Text className="text-lg font-rubik-medium text-primary-300">Amount: Rs {order.amount - 39} + 39</Text>
                   </View>
                   <View>
                     <Text className="text-lg font-rubik-medium">Payment Method: {order.paymentmethod}</Text>
@@ -122,20 +122,20 @@ export default function ListenOrders() {
                 <View className="w-full mt-5 flex-col">
                   <Text className="text-lg font-rubik-medium">Order Status</Text>
                   <View className="flex-row justify-start items-center">
-                    <Text className="text-md font-rubik text-primary-300">Ordered</Text>
+                    <Text className="text-md font-rubik text-green-600">Ordered</Text>
                     {
                       order.accepted
-                      ? <Text className="text-md font-rubik text-primary-300"> -- Accepted</Text>
+                      ? <Text className="text-md font-rubik text-green-600"> -- Accepted</Text>
                       : <Text className="text-md font-rubik text-gray-300"> -- Accepted</Text>
                     }
                     {
                       order.dispatched
-                      ? <Text className="text-md font-rubik text-primary-300"> -- Dispatched</Text>
+                      ? <Text className="text-md font-rubik text-green-600"> -- Dispatched</Text>
                       : <Text className="text-md font-rubik text-gray-300"> -- Dispatched</Text>
                     }
                     {
                       order.delivered
-                      ? <Text className="text-md font-rubik text-primary-300"> -- Delivered</Text>
+                      ? <Text className="text-md font-rubik text-green-600"> -- Delivered</Text>
                       : <Text className="text-md font-rubik text-gray-300"> -- Delivered</Text>
                     }
                   </View>

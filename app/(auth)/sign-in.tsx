@@ -47,9 +47,10 @@ export default function SignIn(){
                         <View className='flex-row justify-start items-center bg-gray-50 shadow-md shadow-zinc-300 rounded-full p-[10px] gap-[10px] mb-[20px]'>
                             <Image source={icons.person} className='h-[25px] w-[25px]'/>
                             <TextInput 
-                                className='flex-1 font-rubik text-[15px] p-[5px] items-center' 
+                                className='flex-1 text-black font-rubik text-[15px] p-[5px] items-center' 
                                 placeholder='Enter Your Email' 
-                                onChangeText={value => emailRef.current = value}>
+                                onChangeText={value => emailRef.current = value}
+                                placeholderTextColor='gray'>
                             </TextInput>
                             
                         </View>
@@ -57,19 +58,27 @@ export default function SignIn(){
                         <View className='flex-row justify-start items-center bg-gray-50 shadow-md shadow-zinc-300 rounded-full p-[10px] gap-[10px]'>
                             <Image source={icons.dog} className='h-[25px] w-[25px]'/>
                             <TextInput 
-                                className='flex-1 font-rubik text-[15px] p-[5px] items-center' 
+                                className='flex-1 text-black font-rubik text-[15px] p-[5px] items-center' 
                                 placeholder='Enter Your Password' 
                                 onChangeText={value => passwordRef.current = value}
-                                secureTextEntry>
+                                secureTextEntry
+                                placeholderTextColor='gray'>
                             </TextInput>
                         </View>
 
                         <View>
                             {
                                 isLoading? (
-                                    <View>
-                                        <Text>Wait a while...</Text>
+                                    <TouchableOpacity className='bg-green-100 shadow-md shadow-zinc-300 rounded-full w-full py-4 mt-10' onPress={handleLogin}>
+                                    <View className='flex flex-row items-center justify-center gap-5'>
+                                        <Image
+                                            source={icons.star}
+                                            className='w-5 h-5'
+                                            resizeMode='contain'
+                                        />
+                                        <Text className='text-lg font-rubik-medium text-black-300'>Processing...</Text>
                                     </View>
+                                    </TouchableOpacity>
                                 ) : (
                                     <TouchableOpacity className='bg-white shadow-md shadow-zinc-300 rounded-full w-full py-4 mt-10' onPress={handleLogin}>
                                     <View className='flex flex-row items-center justify-center gap-5'>

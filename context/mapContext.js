@@ -1,4 +1,4 @@
-const { createContext, useState } = require("react");
+const { createContext, useState, useContext } = require("react");
 import * as Location from 'expo-location';
 import { useEffect } from 'react';
 import { Alert } from 'react-native';
@@ -31,7 +31,8 @@ export const MapContextProvider = ({children}) => {
 
     return (<MapContext.Provider value={{
         isLocationFetched,
-        region
+        region,
+        setRegion
     }}>
         {children}
     </MapContext.Provider>);

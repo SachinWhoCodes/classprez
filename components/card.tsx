@@ -73,13 +73,13 @@ export const Card = ({ item, onPress }: Props) => {
         </Text>
       </View>
 
-      <Image source={{ uri: item.imageUrl }} className="w-full h-40 rounded-lg" />
+      <Image source={{ uri: item.imageUrl }} className=" h-40 w-60 rounded-lg" />
 
       <View className="flex flex-col mt-2">
-        <Text className="text-base font-rubik-bold text-black-300">
+        <Text className="text-base font-rubik-bold text-black-300 w-60">
           {item.name}
         </Text>
-        <Text className="text-xs font-rubik text-black-100">
+        <Text className="text-xs font-rubik text-black-100 w-60">
           {item.description}
         </Text>
 
