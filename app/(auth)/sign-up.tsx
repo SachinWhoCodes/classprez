@@ -1,8 +1,6 @@
 import icons from '@/constants/icons';
 import images from '@/constants/images';
 import { useAuth } from '@/context/authContext';
-import { auth } from '@/firebaseConfig';
-import { FirebaseRecaptchaVerifierModal } from 'expo-firebase-recaptcha';
 import { router } from 'expo-router';
 import { useRef, useState } from 'react';
 import { Alert, Image, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
@@ -46,20 +44,20 @@ export default function SignUp(){
 
 
     const handleSendOtp = async () => {
-    if (!emailRef.current || !passwordRef.current || !phoneRef.current || !usernameRef.current) {
-      Alert.alert('Hey Buddy, please fill all the details!!');
-      return;
-    }
+        if (!emailRef.current || !passwordRef.current || !phoneRef.current || !usernameRef.current) {
+        Alert.alert('Hey Buddy, please fill all the details!!');
+        return;
+        }
 
-    const phone = `+91${phoneRef.current}`;
-    const res = await sendOtp(phone, recaptchaVerifier.current);
-    if (res.success) {
-      setVerificationId(res.verificationId);
-      Alert.alert('OTP Sent!', 'Please enter the OTP to continue.');
-    } else {
-      Alert.alert('Error sending OTP', res.msg);
-    }
-  };
+        const phone = `+91${phoneRef.current}`;
+        const res = await sendOtp(phone);
+        if (res.success) {
+        setVerificationId(res.verificationId);
+        Alert.alert('OTP Sent!', 'Please enter the OTP to continue.');
+        } else {
+        Alert.alert('Error sending OTP', res.msg);
+        }
+    };
 
 
     const handleVerifyOtpAndRegister = async () => {
@@ -99,7 +97,6 @@ export default function SignUp(){
             <ScrollView contentContainerClassName='flex1'>
                 <View className='flex-col w-full justify-start items-center p-[20px]'>
 
-                    <FirebaseRecaptchaVerifierModal ref={recaptchaVerifier} firebaseConfig={auth.app.options} />
                     
 
                     <View className='w-[97%]'>

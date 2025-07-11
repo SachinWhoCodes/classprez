@@ -89,15 +89,16 @@ export const AuthContextProvider = ({ children }) => {
     }
   };
 
-  const sendOtp = async (phoneNumber, recaptchaVerifier) => {
+  const sendOtp = async (phoneNumber) => {
     try {
       const phoneProvider = new PhoneAuthProvider(auth);
-      const verificationId = await phoneProvider.verifyPhoneNumber(phoneNumber, recaptchaVerifier);
+      const verificationId = await phoneProvider.verifyPhoneNumber(phoneNumber);
       return { success: true, verificationId };
     } catch (error) {
       return { success: false, msg: error.message };
     }
   };
+
 
   const verifyOtp = async (verificationId, code) => {
     try {
