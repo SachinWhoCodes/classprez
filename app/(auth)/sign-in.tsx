@@ -95,8 +95,13 @@ export default function SignIn(){
                         </View>
 
                         
-
-                        <Text className='text-danger text-right mt-[20px] w-full'>Forgot Password?</Text>
+                        <TouchableOpacity
+                        className='w-full flex-row justify-end mt-[20px]'
+                        onPress={() => router.push("/(auth)/forgot-password")} 
+                        >
+                            <Text className='text-danger text-right  w-full'>Forgot Password?</Text>
+                        </TouchableOpacity>
+                        
 
                         <Text className='mt-10 w-full text-center text-[20px] text-gray-200 font-rubik-medium'>OR</Text>
 

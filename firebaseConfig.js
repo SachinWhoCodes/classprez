@@ -1,21 +1,25 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
+import { getReactNativePersistence, initializeAuth } from "firebase/auth";
 import { collection, getFirestore } from "firebase/firestore";
+
 // Your Firebase config
 const firebaseConfig = {
-  apiKey: "AIzaSyASq9aeOF0Bzp3e0GHPka-0ZN8rnx1ippM",
-  authDomain: "kankane-hotel.firebaseapp.com",
-  projectId: "kankane-hotel",
-  storageBucket: "kankane-hotel.firebasestorage.app",
-  messagingSenderId: "199889501811",
-  appId: "1:199889501811:web:472f382aaa5fd05b757406",
-  measurementId: "G-5C18CLRGWZ"
+  apiKey: "AIzaSyCjguBR4Itr33E6YKQxGP6fwwPXvxiDf1U",
+  authDomain: "kankane-karera.firebaseapp.com",
+  projectId: "kankane-karera",
+  storageBucket: "kankane-karera.firebasestorage.app",
+  messagingSenderId: "671628820421",
+  appId: "1:671628820421:web:8b166073ac577d4f1c55ac",
+  measurementId: "G-0W7TM91658"
 };
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
-export const auth = getAuth(app);
+export const auth = initializeAuth(app, {
+  persistence: getReactNativePersistence(AsyncStorage),
+});
 
 export const db = getFirestore(app);
 

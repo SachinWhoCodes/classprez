@@ -2,6 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
+  PhoneAuthProvider,
+  signInWithCredential,
   signInWithEmailAndPassword,
   signOut
 } from "firebase/auth";
@@ -87,8 +89,28 @@ export const AuthContextProvider = ({ children }) => {
     }
   };
 
+  const sendOtp = async (phoneNumber, recaptchaVerifier) => {
+    try {
+      const phoneProvider = new PhoneAuthProvider(auth);
+      const verificationId = await phoneProvider.verifyPhoneNumber(phoneNumber, recaptchaVerifier);
+      return { success: true, verificationId };
+    } catch (error) {
+      return { success: false, msg: error.message };
+    }
+  };
+
+  const verifyOtp = async (verificationId, code) => {
+    try {
+      const credential = PhoneAuthProvider.credential(verificationId, code);
+      const result = await signInWithCredential(auth, credential);
+      return { success: true, phoneUser: result.user };
+    } catch (error) {
+      return { success: false, msg: error.message };
+    }
+  };
+
   return (
-    <AuthContext.Provider value={{ user, isAuthenticated, login, register, logout }}>
+    <AuthContext.Provider value={{ user, isAuthenticated, login, register, logout, sendOtp, verifyOtp }}>
       {children}
     </AuthContext.Provider>
   );

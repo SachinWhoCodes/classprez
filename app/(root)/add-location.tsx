@@ -144,27 +144,29 @@ export default function LocationSelectorScreen() {
           <Text className='text-[16px] font-rubik-bold text-primary-300 text-center w-full mb-3'>Add Detailed Address</Text>
 
           <TextInput
-            className='w-full px-4 py-4 rounded-md border-1 bg-gray-100 border-gray-300 font-rubik'
+            className='w-full text-black px-4 py-4 rounded-md border-1 bg-gray-100 border-gray-300 font-rubik'
             placeholder="House, Flat, Building Name/Number"
             value={firstLineAdd}
             onChangeText={setFirstLineAdd}
+            placeholderTextColor='gray'
           />
 
           <TextInput
-          className='w-full px-4 py-4 rounded-md border-1 bg-gray-100 border-gray-300 font-rubik'
+          className='w-full text-black px-4 py-4 rounded-md border-1 bg-gray-100 border-gray-300 font-rubik'
             placeholder="Area, Colony, Street Name"
             value={secondLineAdd}
             onChangeText={setSecondLineAdd}
+            placeholderTextColor='gray'
           />
 
           <TextInput
-          className='w-full px-4 py-4 rounded-md border-1 bg-gray-100 border-gray-300 font-rubik'
+          className='w-full text-black px-4 py-4 rounded-md border-1 bg-gray-100 border-gray-300 font-rubik'
             placeholder="Landmark (optional)"
             value={landmark}
             onChangeText={setLandmark}
+            placeholderTextColor='gray'
           />
           
-
           <TextInput
           className='w-full px-4 py-4 rounded-md border-1 bg-gray-100 border-gray-300 font-rubik'
             placeholder="City & State"
