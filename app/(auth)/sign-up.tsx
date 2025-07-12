@@ -16,8 +16,7 @@ export default function SignUp(){
     const [isLoading, setIsLoading] = useState(false);
     const [verificationId, setVerificationId] = useState(null);
     const [otpCode, setOtpCode] = useState('');
-
-    const recaptchaVerifier = useRef(null);
+;
 
     const emailRef = useRef("");
     const passwordRef = useRef("");
