@@ -1,5 +1,5 @@
-import { Card, FeaturedCard } from "@/components/card";
-import Search from "@/components/search";
+import { Card, FeaturedCard, LargeCard } from "@/components/card";
+import Filters from "@/components/filter";
 import icons from "@/constants/icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router, useLocalSearchParams } from "expo-router";
@@ -17,6 +17,8 @@ const Rooms = () => {
   const handleCardPress = (roomId) => {
     router.push(`/roomview/${roomId}`);
   }
+
+  const [viewMoreClicked, setViewMoreClicked] = useState(true);
 
   useEffect(() => {
     console.log("Search Query:", params.query);
@@ -96,7 +98,7 @@ const Rooms = () => {
     <SafeAreaView className="h-full w-full bg-white">
       <ScrollView contentContainerStyle={{ justifyContent: 'flex-start', alignItems: 'center'}} className="w-full h-full">
         <View className="w-full flex-col justify-start items-start p-4 mb-40">
-          <View className="flex flex-row items-center justify-between mt-5 w-full mb-3">
+          <View className="flex  flex-row items-center justify-between mt-5 w-full mb-3">
               <View className="flex flex-row items-center">
                 <Image
                   source={icons.shield}
@@ -122,7 +124,7 @@ const Rooms = () => {
                 </TouchableOpacity>
           </View>
 
-          <Search/>
+          {/* <Search/> */}
 
 
 
@@ -133,14 +135,14 @@ const Rooms = () => {
                 </Text>
                 <TouchableOpacity>
                   <Text className="text-base font-rubik-bold text-primary-300">
-                    See all
+                    {/* See all */}
                   </Text>
                 </TouchableOpacity>
             </View>
 
 
             <FlatList
-              data={rooms.filter(room => room.featured)}
+              data={rooms.filter(room => !room.featured)}
               renderItem={({ item }) => (
                 <FeaturedCard
                   item={item}
@@ -155,22 +157,38 @@ const Rooms = () => {
           </View>
 
 
-          {/* <Filters /> */}
+          <Filters />
 
           <View className="w-full flex-col justify-start items-start mt-5">
             <View className="flex flex-row items-center justify-between w-full">
               <Text className="text-xl font-rubik-bold text-black-300">
                 More Rooms
               </Text>
-              <TouchableOpacity>
+              <TouchableOpacity onPress={() => setViewMoreClicked(!viewMoreClicked)}>
                 <Text className="text-base font-rubik-bold text-primary-300">
-                  See all
+                  {viewMoreClicked? "See less": "See all"}
                 </Text>
               </TouchableOpacity>
             </View>
-
-            <FlatList
-              data={rooms.filter(room => !room.featured)}
+            {viewMoreClicked
+            ?<FlatList
+              data={(params.filter == 'All' || params.filter == '' || !params.filter)
+                ?rooms.filter(room => !room.featured)
+                :rooms.filter(room => room.category == params.filter)}
+              renderItem={({ item }) => (
+                <LargeCard
+                  item={item}
+                  onPress={() => handleCardPress(item.id)}
+                />
+              )}
+              keyExtractor={(item) => item.id}
+              contentContainerClassName="flex gap-5 w-full"
+              className="w-full"
+            />
+            :<FlatList
+              data={(params.filter == 'All' || params.filter == '' || !params.filter)
+                ?rooms.filter(room => !room.featured)
+                :rooms.filter(room => room.category == params.filter)}
               renderItem={({ item }) => (
                 <Card
                   item={item}
@@ -182,6 +200,13 @@ const Rooms = () => {
               showsHorizontalScrollIndicator={false}
               contentContainerClassName="flex gap-5"
             />
+            }
+            
+            {((rooms.filter(room => room.category == params.filter).length != 0 && (params.filter != '')) || params.filter == 'All')? null : 
+            <View className="p-5 flex-row justify-center items-center h-[150px] w-full">
+              <Text className="font-rubik text-danger text-center w-full">No result found</Text>
+            </View>
+            }
           </View>
 
 

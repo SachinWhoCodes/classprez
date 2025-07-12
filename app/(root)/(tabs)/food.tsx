@@ -1,4 +1,5 @@
-import { Card, FeaturedCard } from "@/components/card";
+import { Card, FeaturedCard, SearchedCard } from "@/components/card";
+import FoodFilters from "@/components/foodFilter";
 import Search from "@/components/search";
 import icons from "@/constants/icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -19,6 +20,9 @@ const Food = () => {
   useEffect(() => {
     console.log("Search Query:", params.query);
     console.log("Filter:", params.filter);
+    setSearchedFoods(foods.filter(food => 
+      food.name && params.query && food.name.toLowerCase().includes(params.query.toLowerCase())
+    ))
   }, [params.filter, params.query]);
 
   const [user, setUser] = useState({
@@ -51,6 +55,7 @@ const Food = () => {
   const [foods, setFoods] = useState([]);
   const [featuredFoods, setFeaturedFoods] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [searchedFoods, setSearchedFoods] = useState(foods);
 
   useEffect(() => {
     const unsubscribe = onSnapshot(collection(db, "featuredMenu"), (snapshot) => {
@@ -78,7 +83,7 @@ const Food = () => {
   }, []);
 
 
-  
+
 
   const renderItem = ({ item }) => (
     <View className="bg-white rounded-xl p-4 mb-4 shadow">
@@ -122,6 +127,8 @@ const Food = () => {
     );
   }
 
+  
+
   return (
     <SafeAreaView className="h-full w-full bg-white">
       <ScrollView contentContainerStyle={{ justifyContent: "flex-start", alignItems: "center" }} className="w-full h-full">
@@ -148,6 +155,22 @@ const Food = () => {
           </View>
 
           <Search />
+
+          <View className="w-full bg-blue">
+            <FlatList
+              data={searchedFoods}
+              renderItem={({ item }) => (
+                <SearchedCard
+                  item={item}
+                  onPress={() => handleCardPress(item.id)}
+                />
+              )}
+              keyExtractor={(item) => item.id}
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerClassName="flex gap-5 mt-5"
+            />
+          </View>
 
           <View className="w-full flex-col justify-start items-start mt-10 mb-10">
             <View className="flex flex-row items-center justify-between w-full">
@@ -176,7 +199,9 @@ const Food = () => {
           
           </View>
 
-          <View className="w-full flex-col justify-start items-start mt-5">
+          <FoodFilters/>
+
+          <View className="w-full flex-col justify-start items-start mt-10">
             <View className="flex flex-row items-center justify-between w-full mb-5">
               <Text className="text-xl font-rubik-bold text-black-300">
                 Explore Menu
@@ -188,9 +213,9 @@ const Food = () => {
               </TouchableOpacity>
             </View>
 
-            <ScrollView>
-              {sections.map((section, index) => (
-                <View key={index} className="mb-6">
+            {/* <ScrollView> */}
+              {sections.filter(section => section.title == params.filter || params.filter == 'All' || params.filter == '' || !params.filter).map((section, index) => (
+                <View key={index} className="mb-6 w-full">
                   <Text className="text-lg font-rubik-bold text-orange-500 mt-4 mb-2">
                     {section.title}...
                   </Text>
@@ -209,7 +234,7 @@ const Food = () => {
                   />
                 </View>
               ))}
-            </ScrollView>
+            {/* </ScrollView> */}
           </View>
         </View>
       </ScrollView>

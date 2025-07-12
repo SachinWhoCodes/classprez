@@ -44,7 +44,7 @@ export default function FoodView() {
   const handleAddToCart = async () => {
     if (!cartLoaded || !food) return;
     addToCart(food);
-    Alert.alert("Added to cart", `${food.name} has been added to your cart.`);
+    // Alert.alert("Added to cart", `${food.name} has been added to your cart.`);
   };
 
   console.log("Food ID:", params.id);
@@ -196,7 +196,7 @@ export default function FoodView() {
             <TouchableOpacity 
             className="flex flex-row items-center justify-center"
             onPress={() => router.push("/cart")}>
-                <Text className="text-primary-300 text-lg font-rubik-medium">View Cart</Text>
+                <Text className="text-orange-500 text-lg font-rubik-medium">View Cart</Text>
             </TouchableOpacity>
         </View>
         <View className="flex flex-row items-center justify-between gap-10">
@@ -214,14 +214,14 @@ export default function FoodView() {
 
             {cartHasThisFood 
             ? <TouchableOpacity 
-                className="flex-1 flex flex-row items-center justify-center bg-primary-300 py-3 rounded-full shadow-md shadow-zinc-400"
+                className="flex-1 flex flex-row items-center justify-center bg-gray-300 py-3 rounded-full shadow-md shadow-zinc-400"
                 onPress={handleAddedToCart}>
                     <Text className="text-slate-500 text-lg text-center font-rubik-bold">
                     Added To Cart
                     </Text>
                 </TouchableOpacity>
             : <TouchableOpacity 
-                className="flex-1 flex flex-row items-center justify-center bg-primary-300 py-3 rounded-full shadow-md shadow-zinc-400"
+                className="flex-1 flex flex-row items-center justify-center bg-orange-500 py-3 rounded-full shadow-md shadow-zinc-400"
                 onPress={handleAddToCart}>
                     <Text className="text-white text-lg text-center font-rubik-bold">
                     Add To Cart

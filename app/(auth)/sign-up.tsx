@@ -49,6 +49,7 @@ export default function SignUp(){
         }
 
         const phone = `+91${phoneRef.current}`;
+        console.log(phone);
         const res = await sendOtp(phone);
         if (res.success) {
         setVerificationId(res.verificationId);
@@ -119,7 +120,7 @@ export default function SignUp(){
                             ></TextInput>
                         </View>
 
-                        {verificationId ? (
+                        {/* {verificationId ? (
                             <View className='flex-row justify-start items-center bg-gray-50 shadow-md shadow-zinc-300 rounded-full p-[10px] gap-[10px] mb-[20px]'>
                                 <Image source={icons.person} className='h-[25px] w-[25px]'/>
                                 <TextInput className='flex-1 text-black font-rubik text-[15px] p-[5px] items-center' 
@@ -129,7 +130,7 @@ export default function SignUp(){
                                 placeholderTextColor='gray'
                                 ></TextInput>
                             </View>
-                        ) : null}
+                        ) : null} */}
 
                         <View className='flex-row justify-start items-center bg-gray-50 shadow-md shadow-zinc-300 rounded-full p-[10px] gap-[10px] mb-[20px]'>
                             <Image source={icons.person} className='h-[25px] w-[25px]'/>
@@ -151,8 +152,8 @@ export default function SignUp(){
                         </View>
 
                         <TouchableOpacity className='bg-white shadow-md shadow-zinc-300 rounded-full w-full py-4 mt-10' 
-                        disabled={isLoading}
-                        onPress={verificationId ? handleVerifyOtpAndRegister : handleSendOtp}
+                        disabled={isRegisterClicked}
+                        onPress={handleSignUp}
                         >
                             <View className='flex flex-row items-center justify-center gap-5'>
                                 <Image
@@ -161,7 +162,7 @@ export default function SignUp(){
                                     resizeMode='contain'
                                 />
                                 <Text className="text-lg font-rubik-medium text-black-300">
-                                 {isLoading ? 'Processing...' : verificationId ? 'Verify OTP & Signup' : 'Send OTP to Phone'}
+                                 {isRegisterClicked ? 'Processing...' : 'Register'}
                                 </Text>
                             </View>
                         </TouchableOpacity>

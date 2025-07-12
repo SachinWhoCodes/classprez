@@ -90,9 +90,12 @@ export const AuthContextProvider = ({ children }) => {
   };
 
   const sendOtp = async (phoneNumber) => {
+    console.log("Sending OTP to:", phoneNumber);
     try {
       const phoneProvider = new PhoneAuthProvider(auth);
+      console.log("phoneProcider passed");
       const verificationId = await phoneProvider.verifyPhoneNumber(phoneNumber);
+      console.log("Verification ID:", verificationId);
       return { success: true, verificationId };
     } catch (error) {
       return { success: false, msg: error.message };

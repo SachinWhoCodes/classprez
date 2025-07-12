@@ -4,14 +4,10 @@ import { ScrollView, Text, TouchableOpacity } from "react-native";
 
 const categories = [
   { title: "All", category: "All" },
-  { title: "Houses", category: "House" },
-  { title: "Condos", category: "Condos" },
-  { title: "Duplexes", category: "Duplexes" },
-  { title: "Studios", category: "Studios" },
-  { title: "Villas", category: "Villa" },
-  { title: "Apartments", category: "Apartments" },
-  { title: "Townhomes", category: "Townhomes" },
-  { title: "Others", category: "Others" },
+  { title: "Delux Rooms", category: "DeluxRooms" },
+  { title: "Single Bed", category: "SingleBed" },
+  { title: "Double Bed", category: "DoubleBed" },
+  { title: "Family Rooms", category: "FamilyRooms" }
 ];
 
 const Filters = () => {
