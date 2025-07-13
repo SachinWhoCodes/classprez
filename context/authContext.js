@@ -93,7 +93,7 @@ export const AuthContextProvider = ({ children }) => {
     console.log("Sending OTP to:", phoneNumber);
     try {
       const phoneProvider = new PhoneAuthProvider(auth);
-      console.log("phoneProcider passed");
+      console.log("phoneProvider passed");
       const verificationId = await phoneProvider.verifyPhoneNumber(phoneNumber);
       console.log("Verification ID:", verificationId);
       return { success: true, verificationId };

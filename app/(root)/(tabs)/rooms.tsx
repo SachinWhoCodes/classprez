@@ -182,7 +182,7 @@ const Rooms = () => {
                 />
               )}
               keyExtractor={(item) => item.id}
-              contentContainerClassName="flex gap-5 w-full"
+              contentContainerClassName="flex gap-5"
               className="w-full"
             />
             :<FlatList

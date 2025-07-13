@@ -1,8 +1,10 @@
+// firebaseConfig.js
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
+import { getReactNativePersistence, initializeAuth } from "firebase/auth/react-native";
 import { collection, getFirestore } from "firebase/firestore";
 
-// Your Firebase config
+// Config
 const firebaseConfig = {
   apiKey: "AIzaSyCjguBR4Itr33E6YKQxGP6fwwPXvxiDf1U",
   authDomain: "kankane-karera.firebaseapp.com",
@@ -13,11 +15,12 @@ const firebaseConfig = {
   measurementId: "G-0W7TM91658"
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
-// ✅ Uses native secure storage for persistence, no reCAPTCHA
-export const auth = getAuth(app);
+// ✅ Set persistent auth using async storage
+export const auth = initializeAuth(app, {
+  persistence: getReactNativePersistence(AsyncStorage),
+});
 
 export const db = getFirestore(app);
 
