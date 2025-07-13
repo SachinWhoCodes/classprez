@@ -115,7 +115,7 @@ const Account = () => {
                     <Text className="text-[9px] font-rubik-light text-gray-400 mt-1">{user.userId}</Text>
                 </View>
                 
-                {user.email === "sachinwhocodes@gmail.com"
+                {user.email === "kankanehotelsandrestaurant@gmail.com"
                 ? <View className="w-full p-4 flex-col justify-start items-center mt-7 mb-40">
                     <TouchableOpacity onPress={() => router.push('/(admin)/admin')}>
                         <Text className="text-lg font-rubik-medium text-gray-400">Admin Panel</Text>
