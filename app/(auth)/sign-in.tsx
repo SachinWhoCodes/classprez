@@ -56,7 +56,7 @@ export default function SignIn(){
                         </View>
 
                         <View className='flex-row justify-start items-center bg-gray-50 shadow-md shadow-zinc-300 rounded-full p-[10px] gap-[10px]'>
-                            <Image source={icons.dog} className='h-[25px] w-[25px]'/>
+                            <Image source={icons.shield} className='h-[25px] w-[25px]'/>
                             <TextInput 
                                 className='flex-1 text-black font-rubik text-[15px] p-[5px] items-center' 
                                 placeholder='Enter Your Password' 

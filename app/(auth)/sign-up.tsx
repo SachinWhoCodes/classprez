@@ -112,7 +112,7 @@ export default function SignUp(){
                         </View>
 
                         <View className='flex-row justify-start items-center bg-gray-50 shadow-md shadow-zinc-300 rounded-full p-[10px] gap-[10px] mb-[20px]'>
-                            <Image source={icons.person} className='h-[25px] w-[25px]'/>
+                            <Image source={icons.phone} className='h-[25px] w-[25px]'/>
                             <TextInput className='flex-1 text-black font-rubik text-[15px] p-[5px] items-center' 
                             placeholder='Enter Your Phone Number' 
                             onChangeText={value => phoneRef.current = value}
@@ -133,7 +133,7 @@ export default function SignUp(){
                         ) : null} */}
 
                         <View className='flex-row justify-start items-center bg-gray-50 shadow-md shadow-zinc-300 rounded-full p-[10px] gap-[10px] mb-[20px]'>
-                            <Image source={icons.person} className='h-[25px] w-[25px]'/>
+                            <Image source={icons.chat} className='h-[25px] w-[25px]'/>
                             <TextInput className='flex-1 text-black font-rubik text-[15px] p-[5px] items-center' 
                             placeholder='Enter Your Email' 
                             onChangeText={value => emailRef.current = value}
@@ -142,7 +142,7 @@ export default function SignUp(){
                         </View>
 
                         <View className='flex-row justify-start items-center bg-gray-50 shadow-md shadow-zinc-300 rounded-full p-[10px] gap-[10px] mb-[20px]'>
-                            <Image source={icons.person} className='h-[25px] w-[25px]'/>
+                            <Image source={icons.shield} className='h-[25px] w-[25px]'/>
                             <TextInput className='text-black flex-1 font-rubik text-[15px] p-[5px] items-center' 
                             placeholder='Create a password' 
                             onChangeText={value => passwordRef.current = value}
