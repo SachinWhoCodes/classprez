@@ -1,9 +1,24 @@
 import icons from "@/constants/icons";
 import { router } from "expo-router";
+import { doc, setDoc } from 'firebase/firestore';
+import { useEffect } from 'react';
 import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { db } from '../../firebaseConfig';
+import { registerForPushNotificationsAsync } from './notifications';
 
 export default function Admin(){
+
+    useEffect(() => {
+    registerForPushNotificationsAsync().then(token => {
+        if (token) {
+        setDoc(doc(db, "admins", "admin1"), {
+            expoPushToken: token,
+        });
+        }
+    });
+    }, []);
+
     return(
         <SafeAreaView className="flex-1 bg-white">
         <ScrollView>
