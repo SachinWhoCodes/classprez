@@ -10,13 +10,21 @@ import { registerForPushNotificationsAsync } from './notifications';
 export default function Admin(){
 
     useEffect(() => {
-    registerForPushNotificationsAsync().then(token => {
+     registerForPushNotificationsAsync().then(token => {
+        console.log("Expo Push Token:", token);
         if (token) {
-        setDoc(doc(db, "admins", "admin1"), {
+            setDoc(doc(db, "admins", "admin1"), {
             expoPushToken: token,
-        });
+            }).then(() => {
+            console.log("Admin doc successfully written!" + token);
+            }).catch((err) => {
+            console.error("Error writing document: ", err);
+            });
+        } else {
+            console.log("No token received");
         }
-    });
+        });
+
     }, []);
 
     return(
