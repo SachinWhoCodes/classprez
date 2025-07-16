@@ -5,6 +5,7 @@ import * as Clipboard from 'expo-clipboard';
 import { router } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, Alert, Image, ScrollView, Switch, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { db } from "../../firebaseConfig"; // Adjust path as needed
 
 export default function ListenOrders() {
@@ -56,6 +57,7 @@ export default function ListenOrders() {
   }
 
   return (
+    <SafeAreaView>
     <ScrollView className="">
         <View className="w-full bg-white mb-4">
             <View className="w-full flex flex-row justify-start items-center p-4 gap-3 mt-2  bg-white">
@@ -148,15 +150,16 @@ export default function ListenOrders() {
               className="w-full p-4 rounded-md bg-blue-500 flex-row justify-center items-center mt-4"
               onPress={() => {
               // Format order items as a string
-                const orderDetails = `
-              Order ID: ${order.id}
-              Phone: ${order.phone}
-              Order By: ${order.username}
-              Amount: Rs ${order.amount}
-              Payment Method: ${order.paymentmethod}
-              Room ID: ${order.roomId}
-              Address: ${order.address?.firstLine || ''}, ${order.address?.secondLine || ''}, ${order.address?.cityState || ''}
-              ----------------------`;
+const orderDetails = `
+Order ID: ${order.id}
+Phone: ${order.phone}
+Order By: ${order.username}
+Amount: Rs ${order.amount}
+Payment Method: ${order.paymentmethod}
+Address: ${order.address?.firstLine || ''}, ${order.address?.secondLine || ''}, ${order.address?.cityState || ''}
+----------------------
+
+Location: https://www.google.com/maps/place/${order.address?.latitude},${order.address?.longitude}`;
 
                 Clipboard.setStringAsync(orderDetails);
                 Alert.alert('Order details copied to clipboard!');
@@ -173,5 +176,6 @@ export default function ListenOrders() {
 
     
     </ScrollView>
+    </SafeAreaView>
   );
 }
