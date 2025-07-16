@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "671628820421",
+    "project_id": "kankane-karera",
+    "storage_bucket": "kankane-karera.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:671628820421:android:f369ec65029ee8e71c55ac",
+        "android_client_info": {
+          "package_name": "com.hotelkankanekarera.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCWod9zEPhaKMe8rz_n_tEl1tEHvM2HkEI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

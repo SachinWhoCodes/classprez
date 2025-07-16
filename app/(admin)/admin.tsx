@@ -1,10 +1,10 @@
 import icons from "@/constants/icons";
+import { db } from "@/firebaseConfig";
 import { router } from "expo-router";
-import { doc, setDoc } from 'firebase/firestore';
-import { useEffect } from 'react';
+import { doc, setDoc } from "firebase/firestore";
+import { useEffect } from "react";
 import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { db } from '../../firebaseConfig';
 import { registerForPushNotificationsAsync } from './notifications';
 
 export default function Admin(){
