@@ -1,9 +1,10 @@
 import { collection, doc, limit, onSnapshot, orderBy, query, updateDoc } from "firebase/firestore";
 // import "nativewind/tailwind.css";
 import icons from "@/constants/icons";
+import * as Clipboard from 'expo-clipboard';
 import { router } from "expo-router";
 import React, { useEffect, useState } from "react";
-import { ActivityIndicator, Image, ScrollView, Switch, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Alert, Image, ScrollView, Switch, Text, TouchableOpacity, View } from "react-native";
 import { db } from "../../firebaseConfig"; // Adjust path as needed
 
 export default function ListenOrders() {
@@ -140,6 +141,29 @@ export default function ListenOrders() {
               value={order.delivered}
               onValueChange={() => toggleDelivered(order.id, order.delivered)}
             />
+          </View>
+
+          <View className="w-full p-3">
+            <TouchableOpacity
+              className="w-full p-4 rounded-md bg-blue-500 flex-row justify-center items-center mt-4"
+              onPress={() => {
+              // Format order items as a string
+                const orderDetails = `
+              Order ID: ${order.id}
+              Phone: ${order.phone}
+              Order By: ${order.username}
+              Amount: Rs ${order.amount}
+              Payment Method: ${order.paymentmethod}
+              Room ID: ${order.roomId}
+              Address: ${order.address?.firstLine || ''}, ${order.address?.secondLine || ''}, ${order.address?.cityState || ''}
+              ----------------------`;
+
+                Clipboard.setStringAsync(orderDetails);
+                Alert.alert('Order details copied to clipboard!');
+              }}
+            >
+              <Text className="text-white font-rubik-bold">Copy All Order Details</Text>
+            </TouchableOpacity>
           </View>
             
           </View>
