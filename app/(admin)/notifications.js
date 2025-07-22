@@ -11,6 +11,7 @@ export async function registerForPushNotificationsAsync() {
     await Notifications.setNotificationChannelAsync('default', {
       name: 'default',
       importance: Notifications.AndroidImportance.MAX,
+      sound: 'custom_sound.wav',
       vibrationPattern: [0, 250, 250, 250],
       lightColor: '#FF231F7C',
     });

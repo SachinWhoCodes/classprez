@@ -1,6 +1,7 @@
 import { Card, FeaturedCard, SearchedCard } from "@/components/card";
 import FoodFilters from "@/components/foodFilter";
 import Search from "@/components/search";
+import BannerSlider from "@/components/slideshow";
 import icons from "@/constants/icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router, useLocalSearchParams } from "expo-router";
@@ -198,6 +199,8 @@ const Food = () => {
             />
           
           </View>
+
+          <BannerSlider/>
 
           <FoodFilters/>
 

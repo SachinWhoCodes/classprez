@@ -36,7 +36,12 @@
       "favicon": "./assets/images/kankane_logo.png"
     },
     "plugins": [
-      "expo-notifications",
+      [
+        "expo-notifications",
+        {
+          "sounds": ["custom_sound.wav"]
+        }
+      ],
       "expo-router",
       [
         "expo-splash-screen",
