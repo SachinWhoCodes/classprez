@@ -26,9 +26,10 @@ exports.notifyAdminOnNewOrder = functions.firestore
 
     const message = {
       to: pushToken,
-      sound: "default",
-      title: "New Order",
+      sound: "custom_sound.wav",
+      title: "New Order @Kankane",
       body: `Order by ${order.username} for ₹${order.amount}`,
+      channelId: "default",
     };
 
     try {
