@@ -32,11 +32,11 @@ const BannerSlider = () => {
   const renderItem = ({ item }) => (
     <Image
       source={{ uri: item }}
+      resizeMode='cover'
       style={{
         width: width * 0.9,
         height: 200,
         borderRadius: 10,
-        resizeMode: 'cover',
         marginVertical: 10,
       }}
     />
