@@ -77,6 +77,7 @@ export default function AddRoomScreen({ navigation }){
         placeholder="Room Name"
         value={name}
         onChangeText={setName}
+        placeholderTextColor={'black'}
       />
       <TextInput
         style={styles.input}
@@ -84,6 +85,7 @@ export default function AddRoomScreen({ navigation }){
         value={price}
         onChangeText={setPrice}
         keyboardType="numeric"
+        placeholderTextColor={'black'}
       />
 
       <TextInput
@@ -92,6 +94,7 @@ export default function AddRoomScreen({ navigation }){
         value={discount}
         onChangeText={setDiscount}
         keyboardType="numeric"
+        placeholderTextColor={'black'}
       />
 
 
@@ -101,6 +104,7 @@ export default function AddRoomScreen({ navigation }){
         value={finalPrice}
         onChangeText={setfinalPrice}
         keyboardType="numeric"
+        placeholderTextColor={'black'}
       />
 
 
@@ -109,6 +113,7 @@ export default function AddRoomScreen({ navigation }){
         placeholder="Description"
         value={description}
         onChangeText={setDescription}
+        placeholderTextColor={'black'}
       />
 
       <TextInput
@@ -116,6 +121,7 @@ export default function AddRoomScreen({ navigation }){
         placeholder="Image URL (e.g., https://hinduintellectual.com/images/gile.png)"
         value={imageUrl}
         onChangeText={setImageUrl}
+        placeholderTextColor={'black'}
       />
       <Button title="Add Room" onPress={handleAddRoom} />
     </View>

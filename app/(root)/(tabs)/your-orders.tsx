@@ -83,6 +83,13 @@ export default function ListenOrders() {
                   <Text className="text-[18px] font-rubik-bold text-black justify-center">Your Orders</Text>
               </View>
           </View>
+
+          <View className="w-full flex-row justify-center gap-5">
+            <View className="w-[90%] p-2 bg-orange-100">
+              <Text className="text-center font-rubik-medium text-orange-600">Contact Delivery: +91 9755300244</Text>
+            </View>
+          </View>
+
           <View className="p-3">
               {orders.map((order) => (
               <View

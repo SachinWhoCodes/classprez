@@ -3,7 +3,7 @@ import { useAuth } from "@/context/authContext";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { Alert, Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { Alert, Image, Linking, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const Account = () => {
@@ -78,7 +78,7 @@ const Account = () => {
                         </View>
                     </TouchableOpacity>
 
-                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Alert.alert("Contact Us", "You can call us directly at +91 0000000000")}>
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Alert.alert("Contact Us", "You can call us directly at +91 9755300244")}>
                         <View className="w-full flex-row justify-between items-center">
                             <Text className="font-rubik-medium text-[16px]">Contact Us</Text>
                             <Image source={icons.phone} className="w-8 h-8"/>
@@ -92,7 +92,7 @@ const Account = () => {
                         </View>
                     </TouchableOpacity>
 
-                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Alert.alert("Data Secured", "Your data is secured")}>
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Linking.openURL("https://atomiqweb.shop/kankane/privacy-policy.html")}>
                         <View className="w-full flex-row justify-between items-center">
                             <Text className="font-rubik-medium text-[16px]">Privacy Policy</Text>
                             <Image source={icons.shield} className="w-8 h-8"/>
@@ -100,7 +100,7 @@ const Account = () => {
                     </TouchableOpacity>
 
 
-                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Alert.alert("Read on site", "visit our website to read t&c")}>
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Linking.openURL("https://atomiqweb.shop/kankane/terms-and-conditions.html")}>
                         <View className="w-full flex-row justify-between items-center">
                             <Text className="font-rubik-medium text-[16px]">Terms & Conditions</Text>
                             <Image source={icons.info} className="w-8 h-8"/>

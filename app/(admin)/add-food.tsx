@@ -33,12 +33,12 @@ export default function AddFoodScreen({ navigation }){
 
     const foodData = {
       id: foodId,
+      available: true,
       name,
       price: parseFloat(price),
       discount: parseFloat(discount),
       finalPrice: parseFloat(finalPrice),
       description,
-      featured: true,
       category: selectedValue,
       imageUrl: imageUrl || 'https://hinduintellectual.com/images/placeholder.jpg', // Fallback image
     };
@@ -78,6 +78,7 @@ export default function AddFoodScreen({ navigation }){
         placeholder="food Name"
         value={name}
         onChangeText={setName}
+        placeholderTextColor={'black'}
       />
       <TextInput
         style={styles.input}
@@ -85,6 +86,7 @@ export default function AddFoodScreen({ navigation }){
         value={price}
         onChangeText={setPrice}
         keyboardType="numeric"
+        placeholderTextColor={'black'}
       />
       <TextInput
         style={styles.input}
@@ -92,6 +94,7 @@ export default function AddFoodScreen({ navigation }){
         value={discount}
         onChangeText={setDiscount}
         keyboardType="numeric"
+        placeholderTextColor={'black'}
         />
 
 
@@ -101,22 +104,28 @@ export default function AddFoodScreen({ navigation }){
             value={finalPrice}
             onChangeText={setfinalPrice}
             keyboardType="numeric"
+            placeholderTextColor={'black'}
         />
       <TextInput
         style={styles.input}
         placeholder="Description"
         value={description}
         onChangeText={setDescription}
+        placeholderTextColor={'black'}
       />
       <TextInput
         style={styles.input}
         placeholder="Image URL (e.g., https://hinduintellectual.com/images/gile.png)"
         value={imageUrl}
         onChangeText={setImageUrl}
+        placeholderTextColor={'black'}
       />
 
     <Picker 
     selectedValue={selectedValue} 
+    selectionColor={'black'}
+    dropdownIconColor={'black'}
+    dropdownIconRippleColor={'black'}
     onValueChange={(itemValue, itemIndex) => setSelectedValue(itemValue)} 
     style={styles.input}>
       <Picker.Item label="Breakfast" value="Breakfast" />
