@@ -2,7 +2,7 @@
   "expo": {
     "name": "Kankane",
     "slug": "hotel-kankane-app",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/kankane_logo.png",
     "scheme": "hotelkankaneapp",
@@ -19,6 +19,7 @@
       },
       "edgeToEdgeEnabled": true,
       "package": "com.hotelkankanekarera.app",
+      "versionCode": 2,
       "googleServicesFile": "./google-services.json",
       "permissions": [
         "ACCESS_FINE_LOCATION",
