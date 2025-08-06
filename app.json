@@ -4,7 +4,7 @@
     "slug": "classprez-acadable-com",
     "version": "1.1.0",
     "orientation": "portrait",
-    "icon": "./assets/images/kankane_logo.png",
+    "icon": "./assets/images/classprez1024_logo_acadable.png",
     "scheme": "classprezacadablecom",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
@@ -14,7 +14,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/kankane_logo.png",
+        "foregroundImage": "./assets/images/classprez1024_logo_acadable.png",
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
@@ -27,20 +27,22 @@
     "web": {
       "bundler": "metro",
       "output": "static",
-      "favicon": "./assets/images/kankane_logo.png"
+      "favicon": "./assets/images/classprez1024_logo_acadable.png"
     },
     "plugins": [
       [
         "expo-notifications",
         {
-          "sounds": ["custom_sound.wav"]
+          "sounds": [
+            "custom_sound.wav"
+          ]
         }
       ],
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/kankane_logo.png",
+          "image": "./assets/images/classprez1024_logo_acadable.png",
           "resizeMode": "cover",
           "backgroundColor": "#ffffff",
           "enableFullScreenImage_legacy": true
@@ -66,12 +68,9 @@
     },
     "extra": {
       "router": {},
-      "eas": {}
+      "eas": {
+        "projectId": "0e4d2a97-fc76-4257-b270-3e9119d939ba"
+      }
     }
   }
 }
-
-
-
-
-

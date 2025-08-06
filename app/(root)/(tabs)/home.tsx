@@ -115,8 +115,7 @@ const Home = () => {
                 </View>
               </View>
                 <TouchableOpacity 
-                  className="flex flex-row items-center justify-center"
-                  onPress={() => router.push('/(root)/your-bookings')}>
+                  className="flex flex-row items-center justify-center">
                     <View className="flex-row justify-start items-center gap-2">
                       <Image source={icons.star} className="size-6" />
                       <Text className="text-primary-300 text-lg font-rubik-medium">Your Bookings</Text>
