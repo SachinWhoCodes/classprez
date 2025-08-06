@@ -117,7 +117,7 @@ export default function SignIn(){
                         </TouchableOpacity>
                     </View>
 
-                    <Image source={images.map} className='w-[90%] h-auto mt-[10px]' resizeMode='contain' />
+                    <Image source={images.classprezAcadableLogo} className='w-[90%] h-auto mt-[10px]' resizeMode='contain' />
                 </View>
             </ScrollView>
         </SafeAreaView>

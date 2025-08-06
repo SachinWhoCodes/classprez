@@ -1,16 +1,16 @@
 {
   "expo": {
-    "name": "Kankane",
-    "slug": "hotel-kankane-app",
+    "name": "Classprez",
+    "slug": "classprez-acadable-com",
     "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/kankane_logo.png",
-    "scheme": "hotelkankaneapp",
+    "scheme": "classprezacadablecom",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.hotelkankanekarera.app"
+      "bundleIdentifier": "classprez.acadable.com"
     },
     "android": {
       "adaptiveIcon": {
@@ -18,18 +18,11 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.hotelkankanekarera.app",
+      "package": "classprez.acadable.com",
       "versionCode": 2,
       "googleServicesFile": "./google-services.json",
-      "permissions": [
-        "ACCESS_FINE_LOCATION",
-        "ACCESS_COARSE_LOCATION"
-      ],
-      "config": {
-        "googleMaps": {
-          "apiKey": "AIzaSyD_g8LBc4IeIt4St2HRLEXBsM15hadvY9w"
-        }
-      }
+      "permissions": [],
+      "config": {}
     },
     "web": {
       "bundler": "metro",
@@ -73,9 +66,7 @@
     },
     "extra": {
       "router": {},
-      "eas": {
-        "projectId": "33dbe3ff-b97d-4b8d-8368-472dc140f25e"
-      }
+      "eas": {}
     }
   }
 }

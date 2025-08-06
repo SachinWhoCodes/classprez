@@ -12,7 +12,7 @@ function AuthLayout() {
 
     // If authenticated, redirect to main app page
     if (isAuthenticated) {
-      router.replace("/(root)/(tabs)/food"); 
+      router.replace("/(root)/(tabs)/home"); 
       console.log("User is authenticated, redirecting to main app page");
     }
     // If not authenticated, stay in (auth) stack (welcome, sign-in, sign-up)
