@@ -6,13 +6,13 @@ import { collection, getFirestore } from "firebase/firestore";
 
 // Config
 const firebaseConfig = {
-  apiKey: "AIzaSyCjguBR4Itr33E6YKQxGP6fwwPXvxiDf1U",
-  authDomain: "kankane-karera.firebaseapp.com",
-  projectId: "kankane-karera",
-  storageBucket: "kankane-karera.appspot.com",
-  messagingSenderId: "671628820421",
-  appId: "1:671628820421:web:8b166073ac577d4f1c55ac",
-  measurementId: "G-0W7TM91658"
+  apiKey: "AIzaSyCNmrmgREjjn2dOd9cL-wGF4g4IsftPd3s",
+  authDomain: "classprez-582a1.firebaseapp.com",
+  projectId: "classprez-582a1",
+  storageBucket: "classprez-582a1.firebasestorage.app",
+  messagingSenderId: "438516047786",
+  appId: "1:438516047786:web:4d74be9f4f4e63d727d5d3",
+  measurementId: "G-BDX6LK2XE0"
 };
 
 const app = initializeApp(firebaseConfig);

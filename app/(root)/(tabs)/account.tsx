@@ -3,7 +3,7 @@ import { useAuth } from "@/context/authContext";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { Alert, Image, Linking, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { Image, Linking, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const Account = () => {
@@ -71,21 +71,21 @@ const Account = () => {
                 {/* buttons */}
 
                 <View className="w-full p-4 mt-5 flex-col justify-start items-start gap-4">
-                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black w-full" onPress={() => router.push("/(root)/cart")}>
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black w-full" >
                         <View className="w-full flex-row justify-between items-center">
                             <Text className="font-rubik-medium text-[16px]">Cart</Text>
                             <Image source={icons.cutlery}  className="w-8 h-8"/>
                         </View>
                     </TouchableOpacity>
 
-                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Alert.alert("Contact Us", "You can call us directly at +91 9755300244")}>
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" >
                         <View className="w-full flex-row justify-between items-center">
                             <Text className="font-rubik-medium text-[16px]">Contact Us</Text>
                             <Image source={icons.phone} className="w-8 h-8"/>
                         </View>
                     </TouchableOpacity>
 
-                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => router.push("/(root)/(tabs)/your-orders")}>
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" >
                         <View className="w-full flex-row justify-between items-center">
                             <Text className="font-rubik-medium text-[16px]">Order History</Text>
                             <Image source={icons.wallet} className="w-8 h-8"/>
@@ -115,16 +115,7 @@ const Account = () => {
                     <Text className="text-[9px] font-rubik-light text-gray-400 mt-1">{user.userId}</Text>
                 </View>
                 
-                {user.email === "kankanehotelsandrestaurant@gmail.com"
-                ? <View className="w-full p-4 flex-col justify-start items-center mt-7 mb-40">
-                    <TouchableOpacity onPress={() => router.push('/(admin)/admin')}>
-                        <Text className="text-lg font-rubik-medium text-gray-400">Admin Panel 2</Text>
-                    </TouchableOpacity>
-                    <Text className="text-[9px] font-rubik-light text-gray-400 mt-1">Enter</Text>
-                </View>
-                : <View className="w-full p-4 flex-col justify-start items-center mt-7 mb-40">
-                    <Text className="text-[9px] font-rubik-light text-gray-400 mt-1">We Will Miss You, if you logout</Text>
-                </View>}
+            
                 
             </View>
             </ScrollView>

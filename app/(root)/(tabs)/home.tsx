@@ -10,7 +10,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { db } from "../../../firebaseConfig";
 
 
-const Rooms = () => {
+const Home = () => {
 
   const params = useLocalSearchParams<{ query?: string; filter?: string }>();
 
@@ -224,4 +224,4 @@ const Rooms = () => {
   );
 };
 
-export default Rooms;
+export default Home;

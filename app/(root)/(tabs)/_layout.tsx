@@ -46,32 +46,32 @@ const TabsLayout = () => {
       }}
     >
       <Tabs.Screen
-        name="food"
+        name="home"
         options={{
-          title: "Food",
+          title: "Home",
           headerShown: false,
           tabBarIcon: ({ focused }) => (
-            <TabIcon focused={focused} icon={icons.cutlery} title="Food" />
+            <TabIcon focused={focused} icon={icons.cutlery} title="Home" />
           ),
         }}
       />
       <Tabs.Screen
-        name="rooms"
+        name="subjects"
         options={{
-          title: "Rooms",
+          title: "Subjects",
           headerShown: false,
           tabBarIcon: ({ focused }) => (
-            <TabIcon focused={focused} icon={icons.bed} title="Rooms" />
+            <TabIcon focused={focused} icon={icons.bed} title="Subjects" />
           ),
         }}
       />
       <Tabs.Screen
-        name="your-orders"
+        name="tasks"
         options={{
-          title: "Your Orders",
+          title: "Tasks",
           headerShown: false,
           tabBarIcon: ({ focused }) => (
-            <TabIcon focused={focused} icon={icons.filter} title="Your Orders" />
+            <TabIcon focused={focused} icon={icons.filter} title="Tasks" />
           ),
         }}
       />

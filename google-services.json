@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "671628820421",
-    "project_id": "kankane-karera",
-    "storage_bucket": "kankane-karera.firebasestorage.app"
+    "project_number": "438516047786",
+    "project_id": "classprez-582a1",
+    "storage_bucket": "classprez-582a1.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:671628820421:android:f369ec65029ee8e71c55ac",
+        "mobilesdk_app_id": "1:438516047786:android:f0fb160af8d7d79327d5d3",
         "android_client_info": {
-          "package_name": "com.hotelkankanekarera.app"
+          "package_name": "classprez.acadable.com"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCWod9zEPhaKMe8rz_n_tEl1tEHvM2HkEI"
+          "current_key": "AIzaSyB_YgLszL1x_myjZHrpaPM0y5SvoktB_pw"
         }
       ],
       "services": {
