@@ -1,13 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import dayjs from "dayjs";
 import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
-  PhoneAuthProvider,
-  signInWithCredential,
   signInWithEmailAndPassword,
   signOut
 } from "firebase/auth";
-import { doc, getDoc, setDoc } from "firebase/firestore";
+import { doc, getDoc, onSnapshot, setDoc, updateDoc } from "firebase/firestore";
 import { createContext, useContext, useEffect, useState } from "react";
 import { auth, db } from "../firebaseConfig";
 
@@ -16,38 +15,78 @@ export const AuthContext = createContext();
 
 // Provider component
 export const AuthContextProvider = ({ children }) => {
-
-  
-
   const [user, setUser] = useState(null);
   const [isAuthenticated, setAuthenticated] = useState(undefined);
 
-
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (user) => {
-      if (user) {
-        setAuthenticated(true);
-        setUser(user);
+    const unsubAuth = onAuthStateChanged(auth, async (fbUser) => {
+      if (fbUser) {
+        const uid = fbUser.uid;
+        const userRef = doc(db, "users", uid);
+
+        // Listen to user doc in real time
+        const unsubUser = onSnapshot(userRef, async (snap) => {
+          if (!snap.exists()) {
+            // Create a default user doc if missing
+            const newUserData = {
+              email: fbUser.email || null,
+              username: fbUser.displayName || null,
+              isPremium: false,
+              premiumExpiry: null,
+              createdAt: new Date(),
+              userId: uid
+            };
+            await setDoc(userRef, newUserData);
+            setUser(newUserData);
+            setAuthenticated(true);
+            return;
+          }
+
+          const data = snap.data();
+
+          // Check for premium expiry
+          if (data.isPremium && data.premiumExpiry) {
+            const expired = dayjs().isAfter(dayjs(data.premiumExpiry));
+            if (expired) {
+              // Downgrade in Firestore
+              await updateDoc(userRef, { isPremium: false, premiumExpiry: null });
+              setUser({ ...data, isPremium: false, premiumExpiry: null });
+              setAuthenticated(true);
+              return;
+            }
+          }
+
+          setUser(data);
+          await AsyncStorage.setItem('userData', JSON.stringify(data));
+          setAuthenticated(true);
+        });
+
+        return () => unsubUser();
       } else {
-        setAuthenticated(false);
         setUser(null);
+        setAuthenticated(false);
       }
     });
-    return unsub;
+
+    return unsubAuth;
   }, []);
 
   // Login function
   const login = async (email, password) => {
     try {
       const response = await signInWithEmailAndPassword(auth, email, password);
+      const uid = response.user.uid;
 
-      const userDataFromLogin = await getDoc(doc(db, "users", response.user.uid));
-
-      if (userDataFromLogin.exists()) {
-        const userData = userDataFromLogin.data();
+      const userDataDoc = await getDoc(doc(db, "users", uid));
+      if (userDataDoc.exists()) {
+        const userData = userDataDoc.data();
         await AsyncStorage.setItem('userData', JSON.stringify(userData));
+        setUser(userData);
+      } else {
+        setUser(response.user);
       }
 
+      setAuthenticated(true);
       return { success: true };
     } catch (e) {
       return { success: false, msg: e.message };
@@ -58,9 +97,7 @@ export const AuthContextProvider = ({ children }) => {
   const logout = async () => {
     try {
       await signOut(auth);
-
       await AsyncStorage.removeItem('userData');
-
       return { success: true };
     } catch (e) {
       return { success: false, msg: e.message };
@@ -77,10 +114,13 @@ export const AuthContextProvider = ({ children }) => {
         email,
         phone,
         userId: response.user.uid,
+        isPremium: false,
+        premiumExpiry: null,
+        createdAt: new Date()
       };
+      setUser(userData);
 
       await setDoc(doc(db, "users", response.user.uid), userData);
-      // Store user data in AsyncStorage
       await AsyncStorage.setItem('userData', JSON.stringify(userData));
 
       return { success: true, data: response.user };
@@ -89,32 +129,8 @@ export const AuthContextProvider = ({ children }) => {
     }
   };
 
-  const sendOtp = async (phoneNumber) => {
-    console.log("Sending OTP to:", phoneNumber);
-    try {
-      const phoneProvider = new PhoneAuthProvider(auth);
-      console.log("phoneProvider passed");
-      const verificationId = await phoneProvider.verifyPhoneNumber(phoneNumber);
-      console.log("Verification ID:", verificationId);
-      return { success: true, verificationId };
-    } catch (error) {
-      return { success: false, msg: error.message };
-    }
-  };
-
-
-  const verifyOtp = async (verificationId, code) => {
-    try {
-      const credential = PhoneAuthProvider.credential(verificationId, code);
-      const result = await signInWithCredential(auth, credential);
-      return { success: true, phoneUser: result.user };
-    } catch (error) {
-      return { success: false, msg: error.message };
-    }
-  };
-
   return (
-    <AuthContext.Provider value={{ user, isAuthenticated, login, register, logout, sendOtp, verifyOtp }}>
+    <AuthContext.Provider value={{ user, isAuthenticated, login, register, logout }}>
       {children}
     </AuthContext.Provider>
   );

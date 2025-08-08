@@ -95,12 +95,12 @@ export default function SignUp(){
     return (
         <SafeAreaView className='bg-white  flex-1 w-full'>
             <ScrollView contentContainerClassName='flex1'>
-                <View className='flex-col w-full justify-start items-center p-[20px]'>
+                <View className='flex-col w-full justify-start items-center p-[20px] pb-[300px]'>
 
-                    
+                    <Image source={images.classprezAcadableLogo} className='w-[90%] h-[300px] mt-[10px] mb-14' resizeMode='contain' />
 
                     <View className='w-[97%]'>
-                        <Text className='text-center font-rubik-bold text-orange-400 text-[35px] mb-[25px]'>Signup</Text>
+                        <Text className='text-center font-rubik-bold text-black text-[35px] mb-[25px]'>Signup</Text>
                         
                         <View className='flex-row justify-start items-center bg-gray-50 shadow-md shadow-zinc-300 rounded-full p-[10px] gap-[10px] mb-[20px]'>
                             <Image source={icons.person} className='h-[25px] w-[25px]'/>
@@ -151,7 +151,7 @@ export default function SignUp(){
                             ></TextInput>
                         </View>
 
-                        <TouchableOpacity className='bg-white shadow-md shadow-zinc-300 rounded-full w-full py-4 mt-10' 
+                        <TouchableOpacity className='bg-black shadow-lg shadow-zinc-300 rounded-full w-full py-4 mt-10' 
                         disabled={isRegisterClicked}
                         onPress={handleSignUp}
                         >
@@ -161,7 +161,7 @@ export default function SignUp(){
                                     className='w-5 h-5'
                                     resizeMode='contain'
                                 />
-                                <Text className="text-lg font-rubik-medium text-black-300">
+                                <Text className="text-lg font-rubik-medium text-white">
                                  {isRegisterClicked ? 'Processing...' : 'Register'}
                                 </Text>
                             </View>
@@ -180,12 +180,11 @@ export default function SignUp(){
                                     className='w-5 h-5'
                                     resizeMode='contain'
                                 />
-                                <Text className='text-lg font-rubik-medium text-black-300'>Exixting User? Login</Text>
+                                <Text className='text-lg font-rubik-medium text-black-300'>Existing User? Login</Text>
                             </View>
                         </TouchableOpacity>
                     </View>
 
-                    <Image source={images.classprezAcadableLogo} className='w-[90%] h-auto mt-[10px]' resizeMode='contain' />
                 </View>
             </ScrollView>
         </SafeAreaView>

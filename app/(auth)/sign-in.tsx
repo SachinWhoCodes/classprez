@@ -38,11 +38,12 @@ export default function SignIn(){
     return (
         <SafeAreaView className='bg-white  flex-1 w-full'>
             <ScrollView contentContainerClassName='flex1'>
-                <View className='flex-col w-full justify-start items-center p-[20px]'>
+                <View className='flex-col w-full justify-start items-center p-[20px] pb-[300px]'>
                     
+                    <Image source={images.classprezAcadableLogo} className='w-[90%] h-[300px] mt-[10px] mb-14' resizeMode='contain' />
 
                     <View className='w-[97%]'>
-                        <Text className='text-center font-rubik-bold text-orange-400 text-[35px] mb-[25px]'>Login</Text>
+                        <Text className='text-center font-rubik-bold text-black text-[35px] mb-[25px]'>Login</Text>
                         
                         <View className='flex-row justify-start items-center bg-gray-50 shadow-md shadow-zinc-300 rounded-full p-[10px] gap-[10px] mb-[20px]'>
                             <Image source={icons.person} className='h-[25px] w-[25px]'/>
@@ -80,14 +81,14 @@ export default function SignIn(){
                                     </View>
                                     </TouchableOpacity>
                                 ) : (
-                                    <TouchableOpacity className='bg-white shadow-md shadow-zinc-300 rounded-full w-full py-4 mt-10' onPress={handleLogin}>
+                                    <TouchableOpacity className='bg-black shadow-md shadow-zinc-300 rounded-full w-full py-4 mt-10' onPress={handleLogin}>
                                     <View className='flex flex-row items-center justify-center gap-5'>
                                         <Image
                                             source={icons.star}
                                             className='w-5 h-5'
                                             resizeMode='contain'
                                         />
-                                        <Text className='text-lg font-rubik-medium text-black-300'>Login To Kankane</Text>
+                                        <Text className='text-lg font-rubik-medium text-white'>Login To Classprez</Text>
                                     </View>
                                     </TouchableOpacity>
                                 )
@@ -117,7 +118,7 @@ export default function SignIn(){
                         </TouchableOpacity>
                     </View>
 
-                    <Image source={images.classprezAcadableLogo} className='w-[90%] h-auto mt-[10px]' resizeMode='contain' />
+                    
                 </View>
             </ScrollView>
         </SafeAreaView>

@@ -30,14 +30,6 @@
       "favicon": "./assets/images/classprez1024_logo_acadable.png"
     },
     "plugins": [
-      [
-        "expo-notifications",
-        {
-          "sounds": [
-            "custom_sound.wav"
-          ]
-        }
-      ],
       "expo-router",
       [
         "expo-splash-screen",

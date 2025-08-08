@@ -11,8 +11,8 @@ const Welcome = () => {
 
     return (
         <SafeAreaView className='bg-white flex-1'>
-            <ScrollView contentContainerClassName='h-full'>
-                <Image source={images.classprezAcadableLogo} className='w-full h-4/6 mb-10' resizeMode='contain'/>
+            <ScrollView contentContainerClassName='flex-1'>
+                <Image source={images.classprezAcadableLogo} className='w-full h-4/6 ' resizeMode='contain'/>
 
                 <View className='px-10'>
                     <Text className='text-base text-center uppercase font-rubik text-black-200'>Welcome To Classprez</Text>
@@ -23,14 +23,14 @@ const Welcome = () => {
 
                     <Text className='text-lg font-rubik text-black-200 text-center mt-12'>Track Classes . Manage Load</Text>
                     
-                    <TouchableOpacity className='bg-white shadow-md shadow-zinc-300 rounded-full w-full py-4 mt-5' onPress={handleLogin}>
+                    <TouchableOpacity className='bg-black shadow-lg shadow-zinc-300 rounded-full w-full py-4 mt-5' onPress={handleLogin}>
                         <View className='flex flex-row items-center justify-center gap-5'>
                             <Image
-                                source={icons.shield}
+                                source={icons.heart}
                                 className='w-5 h-5'
                                 resizeMode='contain'
                             />
-                            <Text className='text-lg font-rubik-medium text-black-300'>Let's Classprez</Text>
+                            <Text className='text-lg font-rubik-medium text-white'>Let's Classprez</Text>
                         </View>
                     </TouchableOpacity>
                 </View>

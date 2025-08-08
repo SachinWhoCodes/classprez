@@ -51,7 +51,7 @@ const Account = () => {
                     <View className="w-full flex-row justify-center mt-4 mb-5">
                         <Text className="text-black font-rubik-medium text-[16px]">Your Account</Text>
                     </View>
-                    <View className="w-full rounded-t-3xl bg-orange-400 p-4 flex-col justify-start items-start">
+                    <View className="w-full rounded-t-3xl bg-black p-4 flex-col justify-start items-start">
                         <View className="w-full flex-col justify-start items-start mb-10">
                             <Text className="text-[16px] font-rubik-medium text-white">{user.phone}</Text>
                             <Text className="font-rubik-light text-[14px] text-white">{user.email}</Text>
@@ -60,39 +60,46 @@ const Account = () => {
                             {/* <Text className="font-rubik-light text-[14px] text-white">{user.userId}</Text> */}
                         </View>
                     </View>
-                    <View className="w-full min-h-20 bg-orange-400 rounded-b-full flex-col justify-center items-center">
+                    <View className="w-full min-h-20 bg-black rounded-b-full flex-col justify-center items-center">
                         <Text className="text-[20px] font-rubik-medium text-white">{user.name}</Text>
                     </View>
                 </View>
                 <View className="w-full min-h-20 bg-white rounded-b-full flex-col justify-center items-center">
-                    <Text className="text-[14px] font-rubik-light text-gray-400">Version 1.1.2</Text>
+                    <Text className="text-[14px] font-rubik-light text-gray-400">Version 1.8.1</Text>
                 </View>
 
                 {/* buttons */}
 
                 <View className="w-full p-4 mt-5 flex-col justify-start items-start gap-4">
-                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black w-full" >
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black w-full" onPress={() => router.push('/(root)/go-premium')}>
                         <View className="w-full flex-row justify-between items-center">
-                            <Text className="font-rubik-medium text-[16px]">Cart</Text>
-                            <Image source={icons.cutlery}  className="w-8 h-8"/>
+                            <Text className="font-rubik-medium text-[16px]">Premium</Text>
+                            <Image source={icons.star}  className="w-8 h-8"/>
                         </View>
                     </TouchableOpacity>
 
-                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" >
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Linking.openURL("https://acadable.com/classprez/contact.html")}>
                         <View className="w-full flex-row justify-between items-center">
                             <Text className="font-rubik-medium text-[16px]">Contact Us</Text>
                             <Image source={icons.phone} className="w-8 h-8"/>
                         </View>
                     </TouchableOpacity>
 
-                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" >
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Linking.openURL("https://acadable.com/classprez/feedback.html")}>
                         <View className="w-full flex-row justify-between items-center">
-                            <Text className="font-rubik-medium text-[16px]">Order History</Text>
-                            <Image source={icons.wallet} className="w-8 h-8"/>
+                            <Text className="font-rubik-medium text-[16px]">Feedback</Text>
+                            <Image source={icons.people} className="w-8 h-8"/>
                         </View>
                     </TouchableOpacity>
 
-                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Linking.openURL("https://atomiqweb.shop/kankane/privacy-policy.html")}>
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Linking.openURL("https://acadable.com/classprez/")}>
+                        <View className="w-full flex-row justify-between items-center">
+                            <Text className="font-rubik-medium text-[16px]">Project Details</Text>
+                            <Image source={icons.info} className="w-8 h-8"/>
+                        </View>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Linking.openURL("https://acadable.com/classprez/privacy-policy.html")}>
                         <View className="w-full flex-row justify-between items-center">
                             <Text className="font-rubik-medium text-[16px]">Privacy Policy</Text>
                             <Image source={icons.shield} className="w-8 h-8"/>
@@ -100,7 +107,7 @@ const Account = () => {
                     </TouchableOpacity>
 
 
-                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Linking.openURL("https://atomiqweb.shop/kankane/terms-and-conditions.html")}>
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Linking.openURL("https://acadable.com/classprez/terms-and-conditions.html")}>
                         <View className="w-full flex-row justify-between items-center">
                             <Text className="font-rubik-medium text-[16px]">Terms & Conditions</Text>
                             <Image source={icons.info} className="w-8 h-8"/>
