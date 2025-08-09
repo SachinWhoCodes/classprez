@@ -3,7 +3,7 @@ import icons from '@/constants/icons';
 import { useAuth } from '@/context/authContext';
 import { db } from '@/firebaseConfig';
 import { router } from 'expo-router';
-import { collection, onSnapshot, orderBy, query } from 'firebase/firestore';
+import { collection, limit, onSnapshot, orderBy, query } from 'firebase/firestore';
 import React from 'react';
 import { FlatList, Image, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -13,7 +13,7 @@ export default function InternshipList() {
   const { user } = useAuth();
 
   React.useEffect(() => {
-    const q = query(collection(db, 'internships'), orderBy('postedAt', 'desc'));
+    const q = query(collection(db, 'internships'), orderBy('postedAt', 'desc'), limit(50));
     const unsub = onSnapshot(q, (snap) => {
       const arr: any[] = [];
       snap.forEach(doc => arr.push({ id: doc.id, ...doc.data() }));
@@ -52,6 +52,18 @@ export default function InternshipList() {
                     <Text className="text-primary-300 text-lg font-rubik-medium">Back To Home</Text>
                   </View>
               </TouchableOpacity>
+          </View>
+
+          <View className="w-full flex flex-row justify-start gap-6 items-center mt-10 mb-10">
+            <View className="flex flex-row justify-start items-center gap-2">
+              <View className="p-[10px] rounded-lg bg-green-400"></View>
+              <Text className="font-rubik-medium text-[12px]">Free</Text>
+            </View>
+
+            <View className="flex flex-row justify-start items-center gap-2">
+              <View className="p-[10px] rounded-lg bg-yellow-400"></View>
+              <Text className="font-rubik-medium text-[12px]">Premium Only</Text>
+            </View>
           </View>
 
           <FlatList

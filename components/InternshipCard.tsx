@@ -60,7 +60,11 @@ export default function InternshipCard({
       <View className="p-4 mb-2 bg-white shadow-lg shadow-zinc-300 rounded-lg w-full flex-row justify-start items-start gap-3">
         {/* Importance Color */}
         <View className="flex-col justify-start items-start pt-[14px]">
-          <View className={`p-[12px] rounded-lg bg-orange-300`}></View>
+          {internship.type === 'free'?
+          <View className={`p-[12px] rounded-lg bg-green-400`}></View>:
+          <View className={`p-[12px] rounded-lg bg-yellow-300`}></View>
+          }
+          
         </View>
 
         {/* Task Content */}

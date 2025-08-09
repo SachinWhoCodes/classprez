@@ -32,7 +32,7 @@ const Home = () => {
   }, [])
 
   useEffect(() => {
-    if(isAuthenticated === undefined){
+    if(isAuthenticated === undefined || isAuthenticated === false){
       router.replace('/(auth)/welcome');
     }
   }, [isAuthenticated])
@@ -310,7 +310,7 @@ const markAttendance = async (subjectId, slotIndex, status) => {
                     It's {todayName}!
                   </Text>
                   <Text className="text-base font-rubik-medium text-black-300">
-                    {user.username || "Buddy"}
+                    {user?.username || "Buddy"}
                   </Text>
                 </View>
               </View>
@@ -324,9 +324,7 @@ const markAttendance = async (subjectId, slotIndex, status) => {
                 </TouchableOpacity>
           </View>
 
-          <View className="w-full flex flex-row justify-start gap-6 items-center mt-10">
-            
-          </View>
+          
 
           <View className="w-full flex flex-row justify-start gap-6 items-center mt-10">
             <View className="flex flex-row justify-start items-center gap-2">

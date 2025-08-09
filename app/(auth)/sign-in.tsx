@@ -40,7 +40,7 @@ export default function SignIn(){
             <ScrollView contentContainerClassName='flex1'>
                 <View className='flex-col w-full justify-start items-center p-[20px] pb-[300px]'>
                     
-                    <Image source={images.classprezAcadableLogo} className='w-[90%] h-[300px] mt-[10px] mb-14' resizeMode='contain' />
+                    <Image source={images.classprezAcadableLogo} className='w-[90%] h-[200px] mt-[10px] mb-14' resizeMode='contain' />
 
                     <View className='w-[97%]'>
                         <Text className='text-center font-rubik-bold text-black text-[35px] mb-[25px]'>Login</Text>

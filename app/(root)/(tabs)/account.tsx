@@ -1,46 +1,18 @@
 import icons from "@/constants/icons";
 import { useAuth } from "@/context/authContext";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
-import { useEffect, useState } from "react";
 import { Image, Linking, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const Account = () => {
 
-    const {logout} = useAuth();
-
-    const [user, setUser] = useState({
-        name: "Guest",
-        email: "your@mail.com",
-        phone: "0000000000",
-        userId: "abc_userId"
-    })
+    const {logout, user} = useAuth();
 
     const handleLogout = () => {
         logout();
         router.push('/(auth)/welcome');
     }
 
-    useEffect(() => {
-        const fetchUserFromLocalStorage = async () => {
-            try{
-                const userDataFromLocalStorage = await AsyncStorage.getItem("userData");
-                if(userDataFromLocalStorage){
-                    const userData = JSON.parse(userDataFromLocalStorage);
-                    setUser({
-                        name: userData.username || "Guest",
-                        email: userData.email || "your@mail.com",
-                        phone: userData.phone || "0000000000",
-                        userId: userData.userId || "abc_userId"
-                    })
-                }
-            } catch(e){
-                console.log("Error fetching user data from local storage", e);  
-            }
-        }
-        fetchUserFromLocalStorage();
-    },[])
 
     return (
         <SafeAreaView className="flex-1 bg-white">
@@ -53,19 +25,22 @@ const Account = () => {
                     </View>
                     <View className="w-full rounded-t-3xl bg-black p-4 flex-col justify-start items-start">
                         <View className="w-full flex-col justify-start items-start mb-10">
-                            <Text className="text-[16px] font-rubik-medium text-white">{user.phone}</Text>
-                            <Text className="font-rubik-light text-[14px] text-white">{user.email}</Text>
+                            <Text className="text-[16px] font-rubik-medium text-white">{user?.phone || "Hi!"}</Text>
+                            <Text className="font-rubik-light text-[14px] text-white">{user?.email || "How are you!!"}</Text>
                         </View>
                         <View className="w-full flex-row justify-between items-center">
                             {/* <Text className="font-rubik-light text-[14px] text-white">{user.userId}</Text> */}
                         </View>
                     </View>
                     <View className="w-full min-h-20 bg-black rounded-b-full flex-col justify-center items-center">
-                        <Text className="text-[20px] font-rubik-medium text-white">{user.name}</Text>
+                        {user.isPremium? 
+                        <Text className="text-[20px] font-rubik-medium text-yellow-300">{user?.username || "Buddy"}</Text>:
+                        <Text className="text-[20px] font-rubik-medium text-white">{user?.username || "Buddy"}</Text>}
+                        <Text className="text-yellow-300 font-rubik-medium text-sm">Premium Activated</Text>
                     </View>
                 </View>
                 <View className="w-full min-h-20 bg-white rounded-b-full flex-col justify-center items-center">
-                    <Text className="text-[14px] font-rubik-light text-gray-400">Version 1.8.1</Text>
+                    <Text className="text-[14px] font-rubik-light text-gray-400">Version 1.8.2</Text>
                 </View>
 
                 {/* buttons */}
@@ -78,28 +53,28 @@ const Account = () => {
                         </View>
                     </TouchableOpacity>
 
-                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Linking.openURL("https://acadable.com/classprez/contact.html")}>
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Linking.openURL("https://www.acadable.com/classprez/contact.html")}>
                         <View className="w-full flex-row justify-between items-center">
                             <Text className="font-rubik-medium text-[16px]">Contact Us</Text>
                             <Image source={icons.phone} className="w-8 h-8"/>
                         </View>
                     </TouchableOpacity>
 
-                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Linking.openURL("https://acadable.com/classprez/feedback.html")}>
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Linking.openURL("https://www.acadable.com/classprez/feedback.html")}>
                         <View className="w-full flex-row justify-between items-center">
                             <Text className="font-rubik-medium text-[16px]">Feedback</Text>
                             <Image source={icons.people} className="w-8 h-8"/>
                         </View>
                     </TouchableOpacity>
 
-                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Linking.openURL("https://acadable.com/classprez/")}>
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Linking.openURL("https://www.acadable.com/classprez/")}>
                         <View className="w-full flex-row justify-between items-center">
                             <Text className="font-rubik-medium text-[16px]">Project Details</Text>
                             <Image source={icons.info} className="w-8 h-8"/>
                         </View>
                     </TouchableOpacity>
 
-                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Linking.openURL("https://acadable.com/classprez/privacy-policy.html")}>
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Linking.openURL("https://www.acadable.com/classprez/privacy-policy.html")}>
                         <View className="w-full flex-row justify-between items-center">
                             <Text className="font-rubik-medium text-[16px]">Privacy Policy</Text>
                             <Image source={icons.shield} className="w-8 h-8"/>
@@ -107,7 +82,7 @@ const Account = () => {
                     </TouchableOpacity>
 
 
-                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Linking.openURL("https://acadable.com/classprez/terms-and-conditions.html")}>
+                    <TouchableOpacity className="py-5 px-5 bg-white rounded-lg shadow-black-200 w-full" onPress={() => Linking.openURL("https://www.acadable.com/classprez/terms-and-conditions.html")}>
                         <View className="w-full flex-row justify-between items-center">
                             <Text className="font-rubik-medium text-[16px]">Terms & Conditions</Text>
                             <Image source={icons.info} className="w-8 h-8"/>

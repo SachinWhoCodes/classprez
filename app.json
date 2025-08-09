@@ -2,7 +2,7 @@
   "expo": {
     "name": "Classprez",
     "slug": "classprez-acadable-com",
-    "version": "1.1.0",
+    "version": "1.8.2",
     "orientation": "portrait",
     "icon": "./assets/images/classprez1024_logo_acadable.png",
     "scheme": "classprezacadablecom",
@@ -19,7 +19,7 @@
       },
       "edgeToEdgeEnabled": true,
       "package": "classprez.acadable.com",
-      "versionCode": 2,
+      "versionCode": 3,
       "googleServicesFile": "./google-services.json",
       "permissions": [],
       "config": {}

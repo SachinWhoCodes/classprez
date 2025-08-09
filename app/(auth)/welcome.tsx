@@ -1,7 +1,7 @@
 import icons from '@/constants/icons'
 import images from '@/constants/images'
 import { router } from 'expo-router'
-import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 const Welcome = () => {
@@ -10,14 +10,16 @@ const Welcome = () => {
     }
 
     return (
-        <SafeAreaView className='bg-white flex-1'>
-            <ScrollView contentContainerClassName='flex-1'>
-                <Image source={images.classprezAcadableLogo} className='w-full h-4/6 ' resizeMode='contain'/>
+        <SafeAreaView className="h-full w-full bg-white">
+                <View className=' w-full flex-1 flex flex-col justify-between'>
+                <Image source={images.classprezAcadableLogo} className='w-full h-[400px] ' resizeMode='contain'/>
 
-                <View className='px-10'>
+                <View className='flex-1'></View>
+
+                <View className='px-10 pb-[80px]'>
                     <Text className='text-base text-center uppercase font-rubik text-black-200'>Welcome To Classprez</Text>
 
-                    <Text className='text-3xl font-rubik-bold text-black-300 text-center mt-2'>An Open Source Project{"\n"}
+                    <Text className='text-2xl font-rubik-bold text-black-300 text-center mt-2'>An Open Source Project{"\n"}
                         <Text className='text-orange-500'>By Acadable</Text>
                     </Text>
 
@@ -34,7 +36,7 @@ const Welcome = () => {
                         </View>
                     </TouchableOpacity>
                 </View>
-            </ScrollView>
+                </View>
         </SafeAreaView>
     )
 }

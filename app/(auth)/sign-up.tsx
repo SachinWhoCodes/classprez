@@ -3,7 +3,7 @@ import images from '@/constants/images';
 import { useAuth } from '@/context/authContext';
 import { router } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Alert, Image, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, Image, Linking, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 
@@ -97,7 +97,7 @@ export default function SignUp(){
             <ScrollView contentContainerClassName='flex1'>
                 <View className='flex-col w-full justify-start items-center p-[20px] pb-[300px]'>
 
-                    <Image source={images.classprezAcadableLogo} className='w-[90%] h-[300px] mt-[10px] mb-14' resizeMode='contain' />
+                    <Image source={images.classprezAcadableLogo} className='w-[90%] h-[200px] mt-[10px] mb-14' resizeMode='contain' />
 
                     <View className='w-[97%]'>
                         <Text className='text-center font-rubik-bold text-black text-[35px] mb-[25px]'>Signup</Text>
@@ -167,9 +167,11 @@ export default function SignUp(){
                             </View>
                         </TouchableOpacity>
 
-                        
+                        <TouchableOpacity  onPress={() => Linking.openURL("https://www.acadable.com/classprez/privacy-policy.html")}>
+                            <Text className='text-danger text-right mt-[20px] w-full'>Privacy Policy</Text>
+                        </TouchableOpacity>
 
-                        <Text className='text-danger text-right mt-[20px] w-full'>Privacy Policy & Terms</Text>
+                        
 
                         <Text className='mt-10 w-full text-center text-[20px] text-gray-200 font-rubik-medium'>OR</Text>
 

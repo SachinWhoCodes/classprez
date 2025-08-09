@@ -43,6 +43,12 @@ export default function UpgradeScreen({ navigation }) {
   }
 
   const activateKey = async () => {
+
+    if(key === ''){
+      Alert.alert("Please!", "Enter the key");
+      return;
+    }
+
     try {
       const uid = user.userId;
       if (!uid) Alert.alert("Not logged in");
@@ -175,7 +181,7 @@ export default function UpgradeScreen({ navigation }) {
                   </View>
                 )}
               />
-              <TouchableOpacity className='bg-white shadow-md shadow-zinc-300 rounded-full w-full py-4 mt-10' onPress={() => Linking.openURL("https://acadable.com/classprez/licence-key.html")} >
+              <TouchableOpacity className='bg-white shadow-md shadow-zinc-300 rounded-full w-full py-4 mt-10' onPress={() => Linking.openURL("https://www.acadable.com/classprez/pricing.html")} >
               <View className='flex flex-row items-center justify-center gap-5'>
                   <Image
                       source={icons.star}
