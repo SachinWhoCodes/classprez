@@ -36,7 +36,8 @@ const Account = () => {
                         {user.isPremium? 
                         <Text className="text-[20px] font-rubik-medium text-yellow-300">{user?.username || "Buddy"}</Text>:
                         <Text className="text-[20px] font-rubik-medium text-white">{user?.username || "Buddy"}</Text>}
-                        <Text className="text-yellow-300 font-rubik-medium text-sm">Premium Activated</Text>
+                        {user?.isPremium?
+                        <Text className="text-yellow-300 font-rubik-medium text-sm">Premium Activated</Text>:""}
                     </View>
                 </View>
                 <View className="w-full min-h-20 bg-white rounded-b-full flex-col justify-center items-center">
